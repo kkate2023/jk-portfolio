@@ -1,0 +1,513 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" type="image/png" href="assets/jinying-avatar.png">
+<link rel="apple-touch-icon" href="assets/jinying-avatar.png">
+<title>GoMappED — One brand, two audiences · Jinying · PX Case Study</title>
+<meta name="description" content="Redesigning GoMappED's website for two audiences: students and B2B school clients. Solo designer, shipped to production. Case study by Jinying.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://YOURDOMAIN.com/gomapped-case-study.html">
+<meta property="og:title" content="GoMappED — One brand, two audiences · Jinying">
+<meta property="og:description" content="Redesigning GoMappED's website for two audiences: students and B2B school clients. Solo designer, shipped to production.">
+<meta property="og:image" content="https://YOURDOMAIN.com/assets/gomapped/gomapped-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Play:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gn:#1A2B1F;--gm:#3D7A52;--gl:#5BA876;--gp:#E8F5EC;
+  --au:#F5A623;--w:#FFF;--ow:#F8F7F4;
+  --tp:#1A1A1A;--ts:#4A5568;--tm:#8A9099;--b:#E2E8F0;
+  --gy:#F5C518;--gc:#FFFBEB;
+  --fd:"Play",sans-serif;
+  --fb:"DM Sans",system-ui,sans-serif;
+  --cw:1080px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--tp);background:var(--w);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-width:1200px}
+.c{max-width:var(--cw);margin:0 auto;padding:0 48px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--b);height:64px;display:flex;align-items:center}
+.ni{max-width:var(--cw);margin:0 auto;padding:0 48px;width:100%;display:flex;align-items:center;gap:16px}
+.nb{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ts);text-decoration:none}
+.nb svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.nl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--tp);text-decoration:none}
+.lm{width:28px;height:28px;background:var(--gn);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.lm svg{width:14px;height:14px;fill:var(--au)}
+.nd{width:1px;height:20px;background:var(--b)}
+.nc{font-size:13px;color:var(--tm)}
+.nr{margin-left:auto}
+.np{font-size:11px;padding:4px 12px;border-radius:20px;background:rgba(245,197,24,.15);color:#7A5C00;font-weight:600}
+
+/* COVER */
+.cover{background:var(--gc);padding:136px 0 64px;border-bottom:1px solid #EDE8D0}
+.ci{max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
+.ce{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8B6800;margin-bottom:12px;display:block}
+.ct{font-family:var(--fd);font-size:46px;line-height:1.07;color:#1A2B1F;letter-spacing:-.02em;margin-bottom:14px}
+.ct em{font-style:normal;color:#C47F0A}
+.cs{font-size:15px;color:#5C5030;line-height:1.6;margin-bottom:24px;max-width:480px}
+.cmeta{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.cml{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#A08C50;margin-bottom:2px}
+.cmv{font-size:13px;color:#1A2B1F}
+.cdiv{width:1px;height:28px;background:#EDE8D0}
+.cimg img{width:100%;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.12);border:1px solid #E8E0C0}
+.lb{display:inline-flex;align-items:center;gap:6px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;color:#065F46}
+.lp{width:6px;height:6px;border-radius:50%;background:#10B981;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0))}}
+
+/* SECTIONS */
+.s{padding:72px 0}
+.sa{background:var(--ow)}
+.sd{background:var(--gn)}
+.sl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gm);margin-bottom:8px;display:block}
+.sldk{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gy);margin-bottom:8px;display:block}
+.h2{font-family:var(--fd);font-size:34px;line-height:1.1;color:var(--tp);letter-spacing:-.02em;margin-bottom:12px}
+.h2dk{font-family:var(--fd);font-size:34px;line-height:1.1;color:white;letter-spacing:-.02em;margin-bottom:12px}
+.lead{font-size:15px;color:var(--ts);line-height:1.7;max-width:660px}
+.leaddk{font-size:15px;color:rgba(255,255,255,.6);line-height:1.7;max-width:660px}
+.mt32{margin-top:32px}.mt40{margin-top:40px}
+.two13{display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:start}
+.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{font-size:11px;padding:4px 10px;border-radius:6px;background:var(--ow);border:1px solid var(--b);color:var(--ts)}
+
+/* ROLE CARDS — just 2 audience ones */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.rc{background:white;border:1px solid var(--b);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.rc-icon{font-size:22px}
+.rc-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--tm);margin-bottom:3px}
+.rc-val{font-size:14px;font-weight:500;color:var(--tp)}
+
+/* PROBLEMS */
+.prob3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.prob{background:white;border:1px solid var(--b);border-radius:12px;padding:22px}
+.prob-icon{font-size:20px;margin-bottom:10px}
+.prob h4{font-size:14px;font-weight:500;margin-bottom:6px}
+.prob p{font-size:13px;color:var(--ts);line-height:1.6}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:8px}
+.b-r{background:#FEE2E2;color:#DC2626}
+.b-a{background:#FEF3C7;color:#D97706}
+.b-b{background:#DBEAFE;color:#2563EB}
+
+/* IMAGE FRAMES */
+.imgframe{border-radius:12px;overflow:hidden;border:1px solid var(--b);margin-top:28px}
+.imgframe-head{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--b);background:var(--ow)}
+.imgframe-head span{font-size:12px;font-weight:500;color:var(--ts)}
+.imgframe-label{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px}
+.imgframe img{width:100%;display:block}
+.imgframe-cap{padding:10px 16px;font-size:12px;color:var(--tm);line-height:1.5;background:var(--ow);border-top:1px solid var(--b)}
+
+/* V1/V2 BRIEF CARDS */
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.brief-card{border-radius:12px;padding:22px;border:1px solid var(--b)}
+.brief-card.v1{background:#FEF9EC;border-color:#F5DDA0}
+.brief-card.v2{background:#F0FDF4;border-color:#BBF7D0}
+.brief-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:10px}
+.t-v1{background:#FEF3C7;color:#92400E}
+.t-v2{background:#ECFDF5;color:#065F46}
+.brief-card h4{font-size:15px;font-weight:500;margin-bottom:6px}
+.brief-card p{font-size:13px;color:var(--ts);line-height:1.65}
+
+/* PAGE GRID */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.pgc{border-radius:12px;overflow:hidden;border:1px solid var(--b);background:white;transition:transform .2s}
+.pgc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.pgci img{width:100%;height:200px;object-fit:cover;object-position:top;display:block}
+.pgcb{padding:14px 16px}
+.pgcn{font-size:13px;font-weight:600;color:var(--tp);margin-bottom:3px}
+.pgcd{font-size:12px;color:var(--tm);line-height:1.5}
+.pgbadge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:7px}
+
+/* DECISIONS */
+.dlist{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.di{background:white;border:1px solid var(--b);border-radius:10px;padding:18px 24px;display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start}
+.dn{font-family:var(--fd);font-size:28px;font-style:normal;font-weight:700;color:#E2E8F0;line-height:1}
+.dc h4{font-size:14px;font-weight:500;margin-bottom:4px}
+.dc p{font-size:13px;color:var(--ts);line-height:1.6}
+.dtags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.dt{font-size:10px;padding:2px 8px;border-radius:6px;background:var(--gp);color:#2D5A3D;font-weight:500}
+
+/* OUTCOMES */
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.oc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:22px;text-align:center}
+.on{font-family:var(--fd);font-size:38px;color:var(--gy);line-height:1;margin-bottom:4px}
+.ol{font-size:13px;color:rgba(255,255,255,.75);line-height:1.4}
+.od{font-size:11px;color:rgba(255,255,255,.35);margin-top:4px;line-height:1.5}
+.elinks{display:flex;gap:10px;margin-top:28px}
+.el{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 16px;text-decoration:none;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);transition:all .2s}
+.el:hover{background:rgba(255,255,255,.12);color:white}
+.el svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* REFLECTION */
+.rg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px}
+.r{border-radius:12px;padding:28px 24px 24px;transition:transform .2s ease,box-shadow .2s ease}
+.r.pr,.r.nx,.r.lv{background:white;border:1px solid #E2E8F0}
+.r:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.r-num{width:48px;height:48px;border-radius:50%;border:2px solid #2D5A3D;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:var(--fd);font-size:15px;font-weight:700;color:#2D5A3D}
+.rv .r-num{opacity:0;transform:scale(0.5);transition:opacity .4s ease,transform .4s cubic-bezier(0.34,1.56,0.64,1)}
+.rv.v .r:nth-child(1) .r-num{opacity:1;transform:scale(1);transition-delay:.15s}
+.rv.v .r:nth-child(2) .r-num{opacity:1;transform:scale(1);transition-delay:.3s}
+.rv.v .r:nth-child(3) .r-num{opacity:1;transform:scale(1);transition-delay:.45s}
+.r h4{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--tp)}
+.r ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.r ul li{font-size:13px;color:var(--ts);line-height:1.6;padding-left:14px;position:relative}
+.r ul li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%}
+.r.pr ul li::before{background:#5BA876}
+.r.nx ul li::before{background:#F59E0B}
+.r.lv ul li::before{background:#6366F1}
+
+/* CTA */
+.ctas{background:var(--gc);border-top:1px solid #EDE8D0;padding:56px 0;text-align:center}
+.ctas h2{font-family:var(--fd);font-size:28px;color:var(--tp);margin-bottom:8px}
+.ctas p{font-size:14px;color:var(--ts);margin-bottom:24px;max-width:420px;margin-left:auto;margin-right:auto}
+.ctab{display:flex;gap:12px;justify-content:center}
+.btn-d{font-size:14px;font-weight:500;color:white;background:var(--gn);border:none;cursor:pointer;padding:10px 20px;border-radius:9px;text-decoration:none;display:inline-block;transition:background .2s}
+.btn-d:hover{background:#2D5A3D}
+.btn-o{font-size:14px;color:var(--tp);background:white;border:1.5px solid var(--b);cursor:pointer;padding:9px 20px;border-radius:9px;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-o:hover{border-color:var(--gm);color:#2D5A3D}
+
+footer{background:var(--gn);padding:28px 0}
+.fi{max-width:var(--cw);margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.fl{font-size:13px;color:rgba(255,255,255,.3)}
+.fls{display:flex;gap:20px}
+.fls a{font-size:13px;color:rgba(255,255,255,.45);text-decoration:none}
+.fls a:hover{color:white}
+.fn{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none}
+.fn:hover{color:white}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.rv.v{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="ni">
+    <a href="index.html" class="nb">
+      <svg viewBox="0 0 13 13"><path d="M8 2L3 6.5 8 11"/></svg>Back
+    </a>
+    <div class="nd"></div>
+    <a href="index.html" class="nl">
+      <img src="assets/jinying-avatar.png" style="width:28px;height:28px;border-radius:50%;object-fit:contain;background:rgba(255,255,255,.18);flex-shrink:0">
+      Jinying · PX
+    </a>
+    <div class="nd"></div>
+    <span class="nc">GoMappED — One brand, two audiences</span>
+    <div class="nr"><span class="np">Case Study 01</span></div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="ci">
+    <div>
+      <span class="ce">Case Study 01 · B2B + Consumer · Web Design</span>
+      <h1 class="ct">GoMappED —<br><em>One brand, two audiences</em></h1>
+      <p class="cs">Two audiences sharing one website with no clear path for either. I redesigned both — a consumer course-discovery experience for students and a B2B conversion funnel for school principals — without splitting the brand.</p>
+      <div class="cmeta">
+        <div><div class="cml">Client</div><div class="cmv">GoMappED, Dublin</div></div>
+        <div class="cdiv"></div>
+        <div><div class="cml">Role</div><div class="cmv">Sole freelance product designer</div></div>
+        <div class="cdiv"></div>
+        <div><div class="cml">Timeline</div><div class="cmv">2025 – Apr 2026</div></div>
+        <div class="cdiv"></div>
+        <div><div class="cml">Deliverables</div><div class="cmv">6 pages + 1 landing</div></div>
+      </div>
+      <div style="margin-top:16px"><a href="https://www.gomapped.com" target="_blank" class="lb" style="text-decoration:none"><span class="lp"></span>V1 live on gomapped.com ↗</a></div>
+    </div>
+    <div class="cimg">
+      <img src="assets/gomapped/gomapped-v1.png" alt="GoMappED V1 redesign — homepage" style="width:100%;display:block">
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="s">
+  <div class="c">
+    <div class="two13 rv">
+      <div>
+        <span class="sl">Overview</span>
+        <h2 class="h2">Two audiences.<br>One website.</h2>
+      </div>
+      <div>
+        <p class="lead">Two audiences — Leaving Cert students and school principals evaluating KellsClass — landing on one undifferentiated site. I redesigned both as a freelance project: V1 shipped live, V2 is the complete vision.</p>
+        <div class="tagrow">
+          <span class="tag">Information architecture</span>
+          <span class="tag">B2B + consumer</span>
+          <span class="tag">Minimalist direction</span>
+          <span class="tag">6 pages + landing</span>
+          <span class="tag">Figma · HTML/CSS</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-grid rv">
+      <div class="rc">
+        <div class="rc-icon">👩‍🎓</div>
+        <div><div class="rc-label">Consumer audience</div><div class="rc-val">Students &amp; parents — Junior Cert, Leaving Cert, IELTS</div></div>
+      </div>
+      <div class="rc">
+        <div class="rc-icon">🏫</div>
+        <div><div class="rc-label">B2B audience</div><div class="rc-val">Schools — KellsClass AI teaching platform</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGINAL + PROBLEMS -->
+<section class="s sa">
+  <div class="c">
+    <div class="rv">
+      <span class="sl">Starting point</span>
+      <h2 class="h2">The original site.</h2>
+    </div>
+    <div class="imgframe rv">
+      <div class="imgframe-head">
+        <span>gomapped.com — before redesign</span>
+        <span class="imgframe-label" style="background:#FEE2E2;color:#DC2626">Pre-redesign</span>
+      </div>
+      <img src="assets/gomapped/home before.png" alt="GoMappED original site — before redesign" style="width:100%;display:block;max-height:860px;object-fit:cover;object-position:top">
+    </div>
+    <div class="prob3 rv">
+      <div class="prob">
+        <div class="prob-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D5A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/></svg></div>
+        <h4>Text-heavy, hard to scan</h4>
+        <p>Dense copy with no visual hierarchy — users had to read extensively just to understand what GoMappED offered. The information architecture buried the product.</p>
+        <span class="badge b-r">Comprehension friction</span>
+      </div>
+      <div class="prob">
+        <div class="prob-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D5A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M9 4v16"/></svg></div>
+        <h4>Fragmented B2B path</h4>
+        <p>"For Schools" and "KellsClass" both appeared in the nav — same audience, two different doors. School principals didn't know which to click, and both led to undifferentiated content.</p>
+        <span class="badge b-a">Unclear navigation</span>
+      </div>
+      <div class="prob">
+        <div class="prob-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D5A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><circle cx="8.5" cy="10.5" r="1" fill="#2D5A3D" stroke="none"/><circle cx="12.5" cy="7.5" r="1" fill="#2D5A3D" stroke="none"/><circle cx="16.5" cy="10.5" r="1" fill="#2D5A3D" stroke="none"/></svg></div>
+        <h4>Brand out of step</h4>
+        <p>The visual language — teal UI, stock illustrations, mismatched style — didn't reflect GoMappED's positioning as an AI-powered EdTech product. The site looked like a 2018 tutoring service, not a 2025 platform.</p>
+        <span class="badge b-b">Off-brand</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY DECISIONS -->
+<section class="s">
+  <div class="c">
+    <div class="rv">
+      <span class="sl">Key design decisions</span>
+      <h2 class="h2">Four choices that defined V2.</h2>
+    </div>
+    <div class="dlist mt32">
+      <div class="di rv">
+        <div class="dn">1</div>
+        <div class="dc">
+          <h4>Homepage as router, not landing page</h4>
+          <p>Testimonials, stats, and teacher profiles moved to Explore/About. The homepage does one thing: route you to the right path in under 5 seconds.</p>
+          <div class="dtags"><span>IA restructure</span><span>Progressive disclosure</span></div>
+        </div>
+      </div>
+      <div class="di rv">
+        <div class="dn">2</div>
+        <div class="dc">
+          <h4>Split-screen for dual-audience routing</h4>
+          <p>Cream left panel for students (warm, course tags). Dark green right panel for schools (structured, AI-focused). The visual contrast communicates the division before any copy is read.</p>
+          <div class="dtags"><span>Split-screen layout</span><span>Visual separation</span></div>
+        </div>
+      </div>
+      <div class="di rv">
+        <div class="dn">3</div>
+        <div class="dc">
+          <h4>Illustration over information density</h4>
+          <p>One minimal illustration on the cream panel signals "approachable for students" without being cartoonish. Everything else strips back to essentials — client brief applied literally.</p>
+          <div class="dtags"><span>Minimalism</span><span>Brand tone</span></div>
+        </div>
+      </div>
+      <div class="di rv">
+        <div class="dn">4</div>
+        <div class="dc">
+          <h4>KellsClass: proof before features</h4>
+          <p>B2B buyers want outcomes, not capabilities. The final KellsClass page leads with partner logos and verified results (92% pass rate, +1.5 bands, 18hrs saved per teacher/month) — then asks for a demo.</p>
+          <div class="dtags"><span>B2B conversion</span><span>Outcome-led</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOME EVOLUTION -->
+<section class="s sa">
+  <div class="c">
+    <div class="rv">
+      <span class="sl">Homepage evolution</span>
+      <h2 class="h2">From cluttered to split-screen.</h2>
+    </div>
+    <div class="imgframe rv">
+      <div class="imgframe-head">
+        <span>Original → V1 → V2 → Final</span>
+        <span class="imgframe-label" style="background:#EEF2FF;color:#4338CA">Design evolution</span>
+      </div>
+      <img src="assets/gomapped/GoMapped_ home before vs after.png" alt="GoMappED homepage — original to V1 to V2 to final evolution" style="width:100%;display:block">
+      <div class="imgframe-cap">Left to right: original site → V1 (structured, branded) → V2 (simplified) → Final (split-screen, fully minimal)</div>
+    </div>
+  </div>
+</section>
+
+<!-- KELLSCLASS EVOLUTION -->
+<section class="s">
+  <div class="c">
+    <div class="rv">
+      <span class="sl">KellsClass evolution</span>
+      <h2 class="h2">The B2B page: four iterations.</h2>
+      <p class="lead">The client shared a 21-page PDF to brief me on KellsClass — and the original site had two separate nav items ("For Schools" and "KellsClass") for the same audience. V1 deliberately merged them into one comprehensive page to consolidate fragmented messaging. From there, each iteration stripped it back: four passes to find what actually converts a school principal.</p>
+    </div>
+    <div class="imgframe rv">
+      <div class="imgframe-head">
+        <span>KellsClass — original → v1 → v2 → v3 → final</span>
+        <span class="imgframe-label" style="background:#EEF2FF;color:#4338CA">Design evolution</span>
+      </div>
+      <img src="assets/gomapped/GoMapped_Kellsclass-before vs after.png" alt="KellsClass B2B page — four iterations" style="width:100%;display:block">
+      <div class="imgframe-cap">Each pass removed complexity and sharpened the B2B argument — ending with partner proof, outcome numbers, and one action.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ONLINE CLASSROOM -->
+<section class="s sa">
+  <div class="c">
+    <div class="rv">
+      <span class="sl">Online classroom</span>
+      <h2 class="h2">One classroom. Every role.</h2>
+      <div class="imgframe rv mt32">
+        <div class="imgframe-head">
+          <span>Online classroom — before → unified redesign</span>
+          <span class="imgframe-label" style="background:#EEF2FF;color:#4338CA">Before / After</span>
+        </div>
+        <img src="assets/gomapped/GoMapped-online classroom before vs after.png" alt="GoMappED online classroom — before vs after comparison" style="width:100%;display:block">
+        <div class="imgframe-cap">From fragmented role-specific versions to one adaptive interface — same codebase, different layouts for student and teacher.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PAGES -->
+<section class="s sa">
+  <div class="c">
+    <div class="rv">
+      <span class="sl">Deliverables</span>
+      <h2 class="h2">Five screens. One system.</h2>
+    </div>
+    <div class="rv mt40">
+      <!-- Row 1: Homepage 2/3 + Courses 1/3 -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px">
+        <div class="pgc">
+          <div class="pgci"><img src="assets/gomapped/after-HOME final.png" style="width:100%;height:500px;object-fit:cover;object-position:40% 0;display:block"></div>
+          <div class="pgcb" style="padding:20px 16px 16px">
+            <div class="pgcn">Homepage — split screen</div>
+            <div class="pgcd">Two clear paths from one hero — courses or the AI teaching system.</div>
+          </div>
+        </div>
+        <div class="pgc">
+          <div class="pgci" style="height:500px;overflow:hidden"><img src="assets/gomapped/after-KellsClassPage-final.png" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+          <div class="pgcb">
+            <div class="pgcn">KellsClass — For Schools</div>
+            <div class="pgcd">Proof before pitch — results and partner logos before a single feature is mentioned.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Row 2: Courses, Course detail, IE Landing — 3 equal -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
+        <div class="pgc">
+          <div class="pgci"><img src="assets/gomapped/after-Course pag -v2.png" style="width:100%;height:160px;object-fit:cover;object-position:0 0;display:block"></div>
+          <div class="pgcb">
+            <div class="pgcn">Courses — discovery grid</div>
+            <div class="pgcd">Filterable, colour-coded grid with category, level and price.</div>
+          </div>
+        </div>
+        <div class="pgc">
+          <div class="pgci"><img src="assets/gomapped/after-course detial page v2.png" style="width:100%;height:160px;object-fit:cover;object-position:top;display:block"></div>
+          <div class="pgcb">
+            <div class="pgcn">Course detail page</div>
+            <div class="pgcd">Level, size and duration upfront, then teacher and sticky enrol.</div>
+          </div>
+        </div>
+        <div class="pgc">
+          <div class="pgci"><img src="assets/gomapped/after-IE landing page.png" style="width:100%;height:160px;object-fit:cover;object-position:top;display:block"></div>
+          <div class="pgcb">
+            <div class="pgcn">IE Landing — open class</div>
+            <div class="pgcd">Free live IELTS class — countdown timer, single sign-up.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="s sd">
+  <div class="c">
+    <div class="rv">
+      <span class="sldk">Outcomes</span>
+      <h2 class="h2dk">What shipped. What's ready.</h2>
+    </div>
+    <div class="og rv">
+      <div class="oc"><div class="on">V1 · Live</div><div class="ol">gomapped.com</div><div class="od">Shipped to real users — first production deployment as sole designer</div></div>
+      <div class="oc"><div class="on">4 iterations</div><div class="ol">KellsClass B2B page</div><div class="od">Four passes to find what actually converts a school principal</div></div>
+      <div class="oc"><div class="on">2 audiences</div><div class="ol">One IA</div><div class="od">Students and school principals routed from a single homepage — no separate sites</div></div>
+    </div>
+    <div class="elinks rv">
+      <a href="mailto:katyawu2015@gmail.com?subject=Design files request — GoMappED case study" class="el" style="opacity:.75">
+        <svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="2"/><path d="M7 5v4M5 7h4"/></svg>Request design files
+      </a>
+      <a href="https://www.gomapped.com" target="_blank" class="el">
+        <svg viewBox="0 0 14 14"><path d="M7 1l6 6-6 6M1 7h12"/></svg>See V1 live
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="s">
+  <div class="c">
+    <div class="rv">
+      <span class="sl">Reflection</span>
+      <h2 class="h2">What I'd carry forward.</h2>
+    </div>
+    <div class="rg rv mt32">
+      <div class="r pr"><div class="r-num">01</div><h4>Split-screen routes, not announces.</h4><p style="font-size:13px;color:var(--ts);line-height:1.6">Routing two audiences from one viewport was architecturally correct — and harder to sell to a client than adding more content.</p></div>
+      <div class="r nx"><div class="r-num">02</div><h4>Minimalism needs more decisions.</h4><p style="font-size:13px;color:var(--ts);line-height:1.6">Stripping V2 to one job per page required harder choices than any amount of adding ever did.</p></div>
+      <div class="r lv"><div class="r-num">03</div><h4>V1 was the negotiation.</h4><p style="font-size:13px;color:var(--ts);line-height:1.6">Shipping something imperfect on a live client product is the real product designer's job — and harder than getting it perfect in Figma.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="ctas">
+  <div class="c">
+    <h2>Next: GoWorld Mobile App</h2>
+    <p>Same client — designing the first mobile app for their Chinese school partners.</p>
+    <div class="ctab">
+      <a href="goworld-case-study.html" class="btn-d">GoWorld case study →</a>
+      <a href="index.html" class="btn-o">Back to portfolio</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <span class="fl">© 2026 Jinying · Case Study 01 / 4</span>
+    <div class="fls"><a href="index.html">All work</a><a href="index.html#about">About</a><a href="mailto:katyawu2015@gmail.com">Contact</a></div>
+    <a href="goworld-case-study.html" class="fn">Next: GoWorld →</a>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((e)=>{
+  e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add("v"),i*50);io.unobserve(el.target)}})
+},{threshold:0.08});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

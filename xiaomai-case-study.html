@@ -1,0 +1,543 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" type="image/png" href="assets/jinying-avatar.png">
+<link rel="apple-touch-icon" href="assets/jinying-avatar.png">
+<title>Xiaomai Zhujiao — Study Plan Module Redesign · Jinying — Product Design Case Study</title>
+<meta name="description" content="Reducing information density in a B2B SaaS course management platform. One module redesigned end-to-end. Case study by Jinying.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://YOURDOMAIN.com/xiaomai-case-study.html">
+<meta property="og:title" content="Xiaomai Zhujiao — Study Plan Module Redesign · Jinying">
+<meta property="og:description" content="Reducing information density in a B2B SaaS course management platform. One module redesigned end-to-end.">
+<meta property="og:image" content="https://YOURDOMAIN.com/assets/xiaomai/01-hero-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Play:wght@400;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --w:#FFFFFF;--cream:#FBF6EE;--ow:#FAF7F2;
+  --tp:#1A1A1A;--ts:#4A5568;--tm:#8A9099;--b:#E8E2D6;--bs:#EFE9DC;
+  --or:#F26F25;--orL:#FBE6D6;--orB:#F5C19B;--orD:#C04F0E;
+  --gm:#A86922;
+  --fd:"Play",sans-serif;
+  --fb:"DM Sans",system-ui,sans-serif;
+  --fc:"Noto Sans SC","DM Sans",system-ui,sans-serif;
+  --cw:1080px;
+}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);color:var(--tp);background:var(--cream);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-width:1200px}
+.c{max-width:var(--cw);margin:0 auto;padding:0 48px}
+.zh{font-family:var(--fc)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(251,246,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--b);height:64px;display:flex;align-items:center}
+.ni{max-width:var(--cw);margin:0 auto;padding:0 48px;width:100%;display:flex;align-items:center;gap:16px}
+.nb{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ts);text-decoration:none}
+.nb:hover{color:var(--or)}
+.nb svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.nd{width:1px;height:20px;background:var(--b)}
+.nl{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:var(--tp);text-decoration:none}
+.lm{width:28px;height:28px;background:#1A2B1F;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.lm svg{width:14px;height:14px;fill:var(--or);stroke:none}
+.nc{font-size:13px;color:var(--ts);margin-left:4px}
+.nr{margin-left:auto;display:flex;align-items:center;gap:14px}
+.np{font-size:11px;padding:4px 12px;border-radius:20px;background:rgba(242,111,37,.15);color:var(--orD);font-weight:600}
+
+/* COVER */
+.cover{padding:128px 0 80px;background:linear-gradient(180deg,#FBF6EE 0%,#F8EFE2 100%);position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;top:-140px;right:-100px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(242,111,37,.16) 0%,transparent 65%)}
+.cover::after{content:"";position:absolute;bottom:-160px;left:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(242,111,37,.08) 0%,transparent 65%)}
+.ci{max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 540px;gap:56px;align-items:center;position:relative;z-index:1}
+.ci-text{min-width:0}
+.ce{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orD);margin-bottom:14px;display:block}
+.ct{font-family:var(--fd);font-size:46px;line-height:1.07;color:var(--tp);letter-spacing:-.02em;margin-bottom:14px}
+.ct em{font-style:normal;color:var(--or)}
+.cs{font-size:15px;color:var(--ts);line-height:1.65;margin-bottom:24px;max-width:520px}
+.cmeta{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 18px;margin-top:24px}
+.cmeta > div{display:flex;flex-direction:column;gap:3px}
+.cml{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tm)}
+.cmv{font-size:13px;color:var(--ts);line-height:1.4}
+.cdiv{width:1px;height:28px;background:var(--b);align-self:center}
+.cover-art{border-radius:14px;overflow:hidden;border:1px solid var(--b);box-shadow:0 24px 64px rgba(0,0,0,.10)}
+.cover-art img{width:100%;display:block}
+
+/* SECTIONS */
+.s{padding:72px 0;position:relative}
+.sa{background:#fff}
+.sb{background:linear-gradient(180deg,#FBF6EE 0%,#F8EFE2 100%)}
+.sd{background:#1A1A1A;color:white}
+.sl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:8px;display:block}
+.sl-en{font-family:var(--fd);font-style:normal;font-weight:700;font-size:32px;color:rgba(242,111,37,.18);position:absolute;letter-spacing:.01em;line-height:1;top:-12px;left:-2px;pointer-events:none}
+.h2{font-family:var(--fd);font-size:34px;line-height:1.1;color:var(--tp);letter-spacing:-.02em;margin-bottom:14px}
+.lead{font-size:15px;color:var(--ts);line-height:1.7;max-width:680px}
+.rv{position:relative}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--orD);background:var(--orL);padding:5px 11px;border-radius:20px;font-weight:500;letter-spacing:.01em}
+
+/* CONTEXT */
+.context-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;margin-top:32px}
+.team-card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:28px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
+.team-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);margin-bottom:18px}
+.team-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px dashed var(--b)}
+.team-row:last-child{border-bottom:none}
+.team-num{width:28px;height:28px;background:var(--orL);color:var(--orD);border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--fd)}
+.team-row.mine .team-num{background:var(--or);color:#fff}
+.team-mod{font-size:14px;font-weight:600;color:var(--tp);margin-bottom:3px}
+.team-mod .zh{font-weight:500;color:var(--ts);font-size:13px;margin-left:6px}
+.team-who{font-size:12px;color:var(--tm)}
+.team-row.mine .team-who{color:var(--or);font-weight:600}
+
+/* RESEARCH */
+.research-stack{display:flex;flex-direction:column;gap:32px;margin-top:28px}
+.research-slide{border-radius:12px;overflow:hidden;border:1px solid var(--b);box-shadow:0 6px 24px rgba(0,0,0,.05);background:#fff}
+.research-slide img{width:100%;display:block}
+.research-cap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:18px 22px;background:#fff;border-top:1px solid var(--bs)}
+.research-cap-num{font-family:var(--fd);font-style:normal;font-weight:700;font-size:30px;color:var(--orB);line-height:1}
+.research-cap-text h4{font-size:14px;font-weight:600;color:var(--tp);margin-bottom:4px}
+.research-cap-text p{font-size:13px;color:var(--ts);line-height:1.6}
+
+/* STUDY PLAN BLOCKS */
+.sp-block{padding:64px 0;border-top:1px solid var(--b);position:relative}
+.sp-block:first-of-type{border-top:none;padding-top:0}
+.sp-head{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:end;margin-bottom:28px}
+.sp-num{font-family:var(--fd);font-size:64px;font-style:normal;font-weight:700;color:var(--or);line-height:.9;letter-spacing:-.02em}
+.sp-head-text .sp-kicker{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orD);margin-bottom:6px;display:block}
+.sp-head-text h3{font-family:var(--fd);font-size:30px;line-height:1.15;color:var(--tp);letter-spacing:-.015em;margin-bottom:8px}
+.sp-head-text h3 .zh{font-family:var(--fc);font-style:normal;font-weight:600;font-size:24px;color:var(--tp);margin-right:10px}
+.sp-head-text p{font-size:14px;color:var(--ts);line-height:1.65;max-width:600px}
+
+/* BEFORE / AFTER */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+.ba-frame{border-radius:10px;overflow:hidden;border:1px solid var(--b);background:#fff;display:flex;flex-direction:column}
+.ba-tag{padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--b)}
+.ba-tag.before{background:#F4EEE3;color:#6B5530}
+.ba-tag.after{background:var(--or);color:#fff}
+.ba-tag .ba-meta{font-weight:500;letter-spacing:.02em;text-transform:none;color:rgba(0,0,0,.55);font-size:12px}
+.ba-tag.after .ba-meta{color:rgba(255,255,255,.85)}
+.ba-frame img{width:100%;display:block;background:#fff}
+.ba-arrow{display:flex;align-items:center;justify-content:center;margin:14px 0;color:var(--or);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.ba-arrow svg{width:14px;height:14px;margin:0 8px}
+
+/* PRINCIPLE PILLS (序/标/时/动) */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.principle{background:#fff;border:1px solid var(--b);border-radius:12px;padding:18px;text-align:center;position:relative}
+.principle-num{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:22px;height:22px;background:var(--or);color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.principle-zh{font-family:var(--fc);font-size:32px;font-weight:700;color:var(--or);line-height:1;margin:6px 0 10px}
+.principle-en{font-family:var(--fd);font-size:14px;font-style:normal;font-weight:700;color:var(--tp);margin-bottom:6px}
+.principle-desc{font-size:11px;color:var(--ts);line-height:1.5}
+
+/* SP DETAIL ROW */
+.sp-detail-row{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start;margin-top:18px}
+.sp-bullets{list-style:none;padding:0;display:flex;flex-direction:column;gap:14px}
+.sp-bullets li{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start}
+.sp-bullets-num{font-family:var(--fd);font-size:18px;font-style:normal;font-weight:700;color:var(--or);line-height:1;padding-top:4px}
+.sp-bullets-title{font-size:14px;font-weight:600;color:var(--tp);margin-bottom:3px}
+.sp-bullets-title .zh{font-weight:500;color:var(--ts);font-size:13px;margin-right:6px}
+.sp-bullets-desc{font-size:12px;color:var(--ts);line-height:1.6}
+
+/* TEAM CONTEXT */
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.team-shot{border-radius:12px;overflow:hidden;border:1px solid var(--b);background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.04);position:relative}
+.team-shot img{width:100%;display:block}
+.team-shot-cap{padding:16px 20px;border-top:1px solid var(--bs);background:var(--ow)}
+.team-shot-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tm);margin-bottom:5px}
+.team-shot h5{font-size:14px;font-weight:600;color:var(--tp);margin-bottom:3px}
+.team-shot h5 .zh{margin-right:8px;color:var(--ts);font-weight:500}
+.team-shot p{font-size:12px;color:var(--ts);line-height:1.55}
+
+/* REFLECTION */
+.rg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px}
+.r{padding:24px 26px;background:#fff;border-radius:12px;border:1px solid var(--b)}
+.r h4{font-family:var(--fd);font-size:18px;line-height:1.2;color:var(--tp);margin-bottom:10px;letter-spacing:-.005em}
+.r ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.r li{font-size:13px;color:var(--ts);line-height:1.6;padding-left:14px;position:relative}
+.r li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--or);border-radius:50%}
+
+/* CTA + FOOTER */
+.ctas{background:#FFF1E2;border-top:1px solid var(--orB);padding:56px 0;text-align:center}
+.ctas h2{font-family:var(--fd);font-size:28px;color:var(--tp);margin-bottom:8px}
+.ctas p{font-size:14px;color:var(--ts);margin-bottom:24px;max-width:420px;margin-left:auto;margin-right:auto}
+.ctab{display:flex;gap:12px;justify-content:center}
+.btn-d{font-size:14px;font-weight:500;color:white;background:var(--or);border:none;cursor:pointer;padding:10px 20px;border-radius:9px;text-decoration:none;display:inline-block;transition:background .2s}
+.btn-d:hover{background:var(--orD)}
+.btn-o{font-size:14px;color:var(--tp);background:white;border:1.5px solid var(--b);cursor:pointer;padding:9px 20px;border-radius:9px;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-o:hover{border-color:var(--or);color:var(--or)}
+footer{background:var(--cream);padding:28px 0;border-top:1px solid var(--b)}
+.fl{font-size:13px;color:var(--tm)}
+.fi{max-width:var(--cw);margin:0 auto;padding:0 48px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--tm)}
+.fls{display:flex;gap:18px}
+.fls a{color:var(--tm);text-decoration:none}
+.fls a:hover{color:var(--or)}
+.fn{color:var(--ts);text-decoration:none}
+.fn:hover{color:var(--or)}
+
+/* utilities */
+.mt28{margin-top:28px}
+.mt40{margin-top:40px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="ni">
+    <a href="index.html" class="nb"><svg viewBox="0 0 13 13"><path d="M8 2L3 6.5 8 11"/></svg>Back</a>
+    <div class="nd"></div>
+    <a href="index.html" class="nl"><img src="assets/jinying-avatar.png" style="width:28px;height:28px;border-radius:50%;object-fit:contain;background:rgba(255,255,255,.18);flex-shrink:0">Jinying · PX</a>
+    <div class="nd"></div>
+    <span class="nc">Xiaomai Zhujiao — Study Plan Module</span>
+    <div class="nr"><span class="np">Case Study 03</span></div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="ci">
+    <div class="ci-text">
+      <span class="ce">Case Study 03 · B2B SaaS · Information Density</span>
+      <h1 class="ct">Xiaomai Zhujiao —<br>standardising the <em>study-plan tool</em><br>at the heart of school-home coordination.</h1>
+      <p class="cs">Redesigning the <span class="zh">学习计划 (Study Plan)</span> module inside a 10-year-old education SaaS — for decisions, not data display.</p>
+      <div class="cmeta">
+        <div><div class="cml">Product</div><div class="cmv"><span class="zh">小麦助教</span> · Education SaaS</div></div>
+        <div class="cdiv"></div>
+        <div><div class="cml">Role</div><div class="cmv">Product designer · Study Plan module (sole owner)</div></div>
+        <div class="cdiv"></div>
+        <div><div class="cml">Tools</div><div class="cmv">Figma · Research synthesis</div></div>
+      </div>
+    </div>
+    <div class="cover-art">
+      <img src="assets/xiaomai/01-hero-cover.png" alt="Xiaomai Zhujiao Study Plan cover slide">
+    </div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<section class="s sa">
+  <div class="c">
+    <div class="rv" style="display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:end;margin-bottom:8px">
+      <div>
+        <span class="sl">Context</span>
+        <h2 class="h2">A 10-year-old SaaS,<br>three modules, three designers.</h2>
+      </div>
+      <p class="lead" style="margin:0">Xiaomai Zhujiao (<span class="zh">小麦助教</span>) is a one-stop SaaS for training institutions in China — managers, teachers, admin staff. After ten years and three product generations, the interface had accumulated complexity and the brand felt dated. The cohort I joined picked three modules to redesign in parallel; I owned <span class="zh">学习计划</span> end-to-end.</p>
+    </div>
+
+    <div class="context-grid">
+      <div>
+        <p style="font-size:14px;color:var(--ts);line-height:1.7">Three modules redesigned in parallel. I owned Study Plan end-to-end; the other two appear briefly below for product context.</p>
+        <div class="tagrow" style="margin-top:18px">
+          <span class="tag">B2B SaaS</span>
+          <span class="tag">Information density</span>
+          <span class="tag">Progressive disclosure</span>
+          <span class="tag">Table redesign</span>
+          <span class="tag">Form architecture</span>
+          <span class="tag">Brand refresh</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-title">Team scope · 3 modules</div>
+        <div class="team-row mine">
+          <div class="team-num">01</div>
+          <div>
+            <div class="team-mod">Study Plan <span class="zh">学习计划</span></div>
+            <div class="team-who">My module — full case study below</div>
+          </div>
+        </div>
+        <div class="team-row">
+          <div class="team-num">02</div>
+          <div>
+            <div class="team-mod">Course Management <span class="zh">课程管理</span></div>
+            <div class="team-who">Teammate · shown for product context</div>
+          </div>
+        </div>
+        <div class="team-row">
+          <div class="team-num">03</div>
+          <div>
+            <div class="team-mod">Financial Center <span class="zh">财务中心</span></div>
+            <div class="team-who">Teammate · shown for product context</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="s">
+  <div class="c">
+    <div class="rv" style="margin-bottom:8px">
+      <span class="sl">Preliminary Research</span>
+      <h2 class="h2">Before any pixels.</h2>
+      <p class="lead">The cohort spent the first phase understanding the business and its users. Four research tracks fed into a shared problem statement we all designed against.</p>
+    </div>
+
+    <div class="research-stack">
+      <div class="research-slide">
+        <img src="assets/xiaomai/research-01-business.png" alt="Preliminary research — about the business">
+        <div class="research-cap">
+          <div class="research-cap-num">01</div>
+          <div class="research-cap-text">
+            <h4>The business — a mature SaaS, expanding its audience.</h4>
+            <p>Xiaomai Zhujiao has run for ten years across three product generations. It needed a brand refresh and an interface that could welcome a new audience: smaller training institutions and online-course teachers, not just the large multi-branch operators it grew up serving.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="research-slide">
+        <img src="assets/xiaomai/research-02-method.png" alt="Preliminary research — finding value problems">
+        <div class="research-cap">
+          <div class="research-cap-num">02</div>
+          <div class="research-cap-text">
+            <h4>Four research tracks ran in parallel.</h4>
+            <p>Business-flow mapping, public comment scraping, competitor analysis, and on-site interviews. Each surfaced a different layer — business logic, social sentiment, market patterns, lived workflow.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="research-slide">
+        <img src="assets/xiaomai/research-03-painpoints.png" alt="Preliminary research — business pain points distilled to four core problems">
+        <div class="research-cap">
+          <div class="research-cap-num">03</div>
+          <div class="research-cap-text">
+            <h4>Distilled to four core problems.</h4>
+            <p>Operationally heavy, weak value (data without insight), high barrier for new users, dated visuals. My Study Plan module addressed all four.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY PLAN — MY MODULE -->
+<section class="s sa">
+  <div class="c">
+    <div class="rv" style="display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:end;margin-bottom:8px">
+      <div>
+        <span class="sl">My Module · Study Plan</span>
+        <h2 class="h2">From scattered task assignment<br>to a standardised tool.</h2>
+      </div>
+      <p class="lead" style="margin:0"><span class="zh">学习计划</span> is the central node where teachers assign, track, and review study plans for their classes — the most-used handle for school-home coordination. The original implementation worked, but it was visually noisy, hard to scan, and demanding for first-time users. Four interventions, working together, reshaped it.</p>
+    </div>
+
+    <!-- 01 OVERVIEW -->
+    <div class="sp-block">
+      <div class="sp-head">
+        <div class="sp-num">01</div>
+        <div class="sp-head-text">
+          <span class="sp-kicker">Plan overview</span>
+          <h3><span class="zh">计划总览</span>Make plan lookup clearer and more efficient.</h3>
+          <p>Dark sidebar, flat columns, no clear hierarchy — everything competed equally. The redesign surfaces what matters so teachers scan, not search.</p>
+        </div>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-frame">
+          <div class="ba-tag before">Before <span class="ba-meta">Information overload, dark chrome distracts</span></div>
+          <img src="assets/xiaomai/sp-overview-before.png" alt="Study Plan overview — before">
+        </div>
+        <div class="ba-frame">
+          <div class="ba-tag after">After <span class="ba-meta">Clearer hierarchy, brighter chrome, focal table</span></div>
+          <img src="assets/xiaomai/sp-overview-after.png" alt="Study Plan overview — after">
+        </div>
+      </div>
+      <div class="tagrow" style="justify-content:center;margin-top:18px"><span class="tag">Visual hierarchy</span><span class="tag">Reduced cognitive load</span><span class="tag">Brand refresh</span></div>
+    </div>
+
+    <!-- 02 FILTER STRUCTURE -->
+    <div class="sp-block">
+      <div class="sp-head">
+        <div class="sp-num">02</div>
+        <div class="sp-head-text">
+          <span class="sp-kicker">Filter structure</span>
+          <h3><span class="zh">渐进式披露</span>Progressive disclosure for complex filtering.</h3>
+          <p>All filters visible at once meant no priority signal. Top four stay visible; the rest expand on demand, with an explicit Query button replacing auto-filter.</p>
+        </div>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-frame">
+          <div class="ba-tag before">Before <span class="ba-meta">All filters flat, no priority signal</span></div>
+          <img src="assets/xiaomai/search-BEFORE.png" alt="Filter — before: all filters flat, equal weight">
+        </div>
+        <div class="ba-frame">
+          <div class="ba-tag after">After <span class="ba-meta">Frequency-based, query is explicit</span></div>
+          <img src="assets/xiaomai/saas-FILTERS-AFTER.png" alt="Filter — after: frequency-based progressive disclosure">
+        </div>
+      </div>
+      <div class="tagrow" style="justify-content:center;margin-top:18px"><span class="tag">Progressive disclosure</span><span class="tag">Frequency-based priority</span><span class="tag">Explicit query action</span></div>
+    </div>
+
+    <!-- 03 LIST DESIGN — 4 PRINCIPLES -->
+    <div class="sp-block">
+      <div class="sp-head">
+        <div class="sp-num">03</div>
+        <div class="sp-head-text">
+          <span class="sp-kicker">List design</span>
+          <h3><span class="zh">高密度信息的精细化重构</span>High-density data, refined for decision-making.</h3>
+          <p>Teachers scan the list for what to do next — not read it. Four principles guided the redesign: <span class="zh">序 / 标 / 时 / 动</span>.</p>
+        </div>
+      </div>
+      <!-- AFTER — full-width hero -->
+      <div style="margin-top:20px;border-radius:12px;overflow:hidden;border:1px solid var(--orB);box-shadow:0 10px 40px rgba(242,111,37,.13)">
+        <div style="background:var(--or);padding:11px 20px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:11px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:.07em">↑ After — redesign</span>
+          <span style="font-size:11px;color:rgba(255,255,255,.8)">Status · deadline · action live in the row</span>
+        </div>
+        <div style="padding:20px;background:white">
+          <img src="assets/xiaomai/04--list-1234-renew.png" alt="Study Plan list — after redesign" style="width:100%;display:block;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.06)">
+        </div>
+      </div>
+      <!-- BEFORE — compact reference strip -->
+      <div style="margin-top:12px;display:grid;grid-template-columns:56px 1fr 220px;gap:16px;align-items:center;background:var(--orL);border:1px solid var(--orB);border-radius:10px;padding:12px 16px">
+        <span style="font-size:10px;font-weight:700;color:#6B5530;text-transform:uppercase;letter-spacing:.07em;line-height:1.4">Before<br>original</span>
+        <div style="border-radius:6px;overflow:hidden;border:1px solid rgba(0,0,0,.08);padding:8px;background:white">
+          <img src="assets/xiaomai/tabel-BEFORE.png" alt="Study Plan list — before" style="width:100%;display:block;max-height:80px;object-fit:cover;object-position:top;border-radius:4px">
+        </div>
+        <p style="font-size:12px;color:var(--ts);line-height:1.6;margin:0">Repetitive columns with overlapping content, no status clarity, no action guidance, no bulk operations — teachers had no path from seeing a plan to acting on it.</p>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <div class="principle-num">1</div>
+          <div class="principle-zh">序</div>
+          <div class="principle-en">Order</div>
+          <div class="principle-desc">Field priority reranked — what teachers act on first sits leftmost.</div>
+        </div>
+        <div class="principle">
+          <div class="principle-num">2</div>
+          <div class="principle-zh">标</div>
+          <div class="principle-en">Mark</div>
+          <div class="principle-desc">Status standardised — colour-coded badges replace ad-hoc text.</div>
+        </div>
+        <div class="principle">
+          <div class="principle-num">3</div>
+          <div class="principle-zh">时</div>
+          <div class="principle-en">Time</div>
+          <div class="principle-desc">Deadlines become semantic — "due today", not just a date string.</div>
+        </div>
+        <div class="principle">
+          <div class="principle-num">4</div>
+          <div class="principle-zh">动</div>
+          <div class="principle-en">Action</div>
+          <div class="principle-desc">Actions live in the row — share / edit / delete, no drilldown needed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 CREATION ENTRY -->
+    <div class="sp-block">
+      <div class="sp-head">
+        <div class="sp-num">04</div>
+        <div class="sp-head-text">
+          <span class="sp-kicker">Creation entry</span>
+          <h3><span class="zh">统一任务起点</span>One starting point, lower first-time setup cost.</h3>
+          <p>Multiple entry points, each leading to a slightly different form. One entry, tab for type, single linear form — a first-time teacher finishes without stopping to ask.</p>
+        </div>
+      </div>
+      <div class="sp-detail-row">
+        <div class="ba-frame">
+          <div class="ba-tag after">After <span class="ba-meta">Unified entry · Tabs for type · Linear form</span></div>
+          <img src="assets/xiaomai/sp-detail-after.png" alt="Plan creation detail — after">
+        </div>
+        <ul class="sp-bullets">
+          <li>
+            <div class="sp-bullets-num">01</div>
+            <div>
+              <div class="sp-bullets-title"><span class="zh">入口收敛</span>Entry consolidation</div>
+              <div class="sp-bullets-desc">Plan creation is now a single button on the list page — no parallel paths to maintain or document.</div>
+            </div>
+          </li>
+          <li>
+            <div class="sp-bullets-num">02</div>
+            <div>
+              <div class="sp-bullets-title"><span class="zh">类型预设</span>Type as the first decision</div>
+              <div class="sp-bullets-desc">Tabs select plan type before the form loads — single-session vs continuous — so the form only ever shows what's relevant.</div>
+            </div>
+          </li>
+          <li>
+            <div class="sp-bullets-num">03</div>
+            <div>
+              <div class="sp-bullets-title"><span class="zh">流程连续</span>Continuous flow</div>
+              <div class="sp-bullets-desc">No drilldown, no modal stacking. The form is a single linear path with grouped sections — basic info, then plan requirements.</div>
+            </div>
+          </li>
+          <li>
+            <div class="sp-bullets-num">04</div>
+            <div>
+              <div class="sp-bullets-title"><span class="zh">智能标题</span>AI-assisted titling</div>
+              <div class="sp-bullets-desc">A generated-title helper offers consistent naming structure — <em>course / topic / goal</em> — so plans stay scannable in the list view designed in step 03.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEAM CONTEXT -->
+<section class="s">
+  <div class="c">
+    <div class="rv" style="margin-bottom:8px">
+      <span class="sl">Team context</span>
+      <h2 class="h2">The wider redesign — for context.</h2>
+      <p class="lead">Two teammates redesigned the other modules. Their work isn't mine, but I'm including a single screen of each so the Study Plan case sits inside its real product context — not as an isolated screen.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-shot">
+        <img src="assets/xiaomai/team-realtime-preview.png" alt="Real-time preview — teammate's module">
+        <div class="team-shot-cap">
+          <div class="team-shot-tag">Teammate's work</div>
+          <h5><span class="zh">实时预览</span>Real-time Preview · in Course Management</h5>
+          <p>WYSIWYG course-creation form: edits to the form on the left appear instantly in the student-facing course card on the right.</p>
+        </div>
+      </div>
+      <div class="team-shot">
+        <img src="assets/xiaomai/team-bend-charts.png" alt="B2B charts — teammate's module">
+        <div class="team-shot-cap">
+          <div class="team-shot-tag">Teammate's work</div>
+          <h5><span class="zh">财务图表升级</span>Charts adapted to the education cycle</h5>
+          <p>Period-over-period comparison, AI-generated revenue attribution, and chart-to-funnel data linkage — all calibrated to the rhythm of training-institution business cycles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="s sa">
+  <div class="c">
+    <div class="rv" style="margin-bottom:8px">
+      <span class="sl">Reflection</span>
+      <h2 class="h2">What I'd carry into the next B2B project.</h2>
+    </div>
+    <div class="rg">
+      <div class="r"><h4>Lists are decision surfaces.</h4><p style="font-size:13px;color:var(--ts);line-height:1.6">Every column had one question: does this drive an action? If not, it got cut — fewer columns, sharper status, action in the row.</p></div>
+      <div class="r"><h4>Density is earned, not given.</h4><p style="font-size:13px;color:var(--ts);line-height:1.6">Users wanted everything findable, not everything visible — progressive disclosure halved the surface area without removing a single capability.</p></div>
+      <div class="r"><h4>Team vocabulary beats team taste.</h4><p style="font-size:13px;color:var(--ts);line-height:1.6">Holding consistent component language across three module-owners with different instincts was harder than any individual design decision.</p></div>
+    </div>
+  </div>
+</section>
+<!-- CTA -->
+<section class="ctas">
+  <div class="c">
+    <h2>Next case study</h2>
+    <p>One more — let me know which you'd like to see, or head back to the portfolio.</p>
+    <div class="ctab">
+      <a href="index.html" class="btn-d">Back to portfolio</a>
+      <a href="goworld-case-study.html" class="btn-o">← GoWorld case study</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <span class="fl">© 2026 Jinying · Case Study 03 / 4</span>
+    <div class="fls"><a href="index.html">All work</a><a href="index.html#about">About</a><a href="mailto:katyawu2015@gmail.com">Contact</a></div>
+    <a href="goworld-case-study.html" class="fn">← GoWorld</a>
+  </div>
+</footer>
+
+</body>
+</html>

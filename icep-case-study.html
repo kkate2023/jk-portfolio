@@ -1,0 +1,510 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" type="image/png" href="assets/jinying-avatar.png">
+<link rel="apple-touch-icon" href="assets/jinying-avatar.png">
+<title>Learning Platform Redesign · Jinying — Product Design Case Study</title>
+<meta name="description" content="Redesigning an accessible online learning platform — WCAG compliance, UX research, and information architecture. Case study by Jinying.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://YOURDOMAIN.com/icep-case-study.html">
+<meta property="og:title" content="Learning Platform Redesign · Jinying">
+<meta property="og:description" content="Redesigning an accessible online learning platform — WCAG compliance, UX research, and information architecture.">
+<meta property="og:image" content="https://YOURDOMAIN.com/assets/icep/icep-homepage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Play:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --w:#FFFFFF;--ow:#F8F7F4;
+  --tp:#1A1A1A;--ts:#4A5568;--tm:#8A9099;--b:#E2E8F0;
+  --in:#4F46E5;--inL:#EEF2FF;--inB:#C7D2FE;--inD:#1e1b4b;--inM:#818cf8;
+  --fd:"Play",sans-serif;
+  --fb:"DM Sans",system-ui,sans-serif;
+  --cw:1080px;
+}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);color:var(--tp);background:var(--w);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-width:1200px}
+.c{max-width:var(--cw);margin:0 auto;padding:0 48px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--b);height:64px;display:flex;align-items:center}
+.ni{max-width:var(--cw);margin:0 auto;padding:0 48px;width:100%;display:flex;align-items:center;gap:16px}
+.nb{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ts);text-decoration:none}
+.nb:hover{color:var(--in)}
+.nb svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.nd{width:1px;height:14px;background:var(--b)}
+.nl{display:flex;align-items:center;gap:9px;font-family:var(--fd);font-size:15px;color:var(--tp);text-decoration:none}
+.lm{width:24px;height:24px;background:var(--in);border-radius:5px;display:flex;align-items:center;justify-content:center}
+.lm svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:1.6}
+.nc{font-size:13px;color:var(--ts)}
+.nr{margin-left:auto}
+.np{font-size:11px;color:var(--tm);font-weight:500;letter-spacing:.04em}
+
+/* COVER */
+.cover{padding:120px 0 0;background:var(--inD);position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;top:-80px;right:-60px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.22) 0%,transparent 65%)}
+.ci{max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:end;position:relative;z-index:1}
+.ci-text{padding-bottom:80px}
+.ci-img{align-self:end}
+.ci-img img{width:100%;display:block;border-radius:12px 12px 0 0;border:1px solid rgba(255,255,255,.1);border-bottom:none;box-shadow:0 -16px 48px rgba(0,0,0,.3)}
+.ce{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--inM);margin-bottom:16px;display:block}
+.ct{font-family:var(--fd);font-size:48px;line-height:1.07;color:#fff;letter-spacing:-.02em;margin-bottom:16px;max-width:640px}
+.ct em{font-style:normal;color:#a5b4fc}
+.cs{font-size:15px;color:rgba(255,255,255,.55);line-height:1.6;max-width:520px;margin-bottom:32px}
+.cmeta{display:flex;flex-wrap:wrap;gap:10px 28px}
+.cmeta>div{display:flex;flex-direction:column;gap:2px}
+.cml{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.cmv{font-size:13px;color:rgba(255,255,255,.6)}
+
+/* SECTIONS */
+.s{padding:72px 0}
+.sa{background:var(--ow)}
+.sd{background:var(--inD);color:#fff}
+.sl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--in);margin-bottom:10px;display:block}
+.sl-w{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--inM);margin-bottom:10px;display:block}
+.h2{font-family:var(--fd);font-size:34px;line-height:1.1;color:var(--tp);letter-spacing:-.02em;margin-bottom:12px}
+.h2-w{font-family:var(--fd);font-size:34px;line-height:1.1;color:#fff;letter-spacing:-.02em;margin-bottom:12px}
+.lead{font-size:15px;color:var(--ts);line-height:1.7;max-width:660px}
+.lead-w{font-size:15px;color:rgba(255,255,255,.6);line-height:1.7;max-width:660px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tag{display:inline-flex;font-size:11px;color:#4338CA;background:var(--inL);padding:4px 11px;border-radius:20px;font-weight:500}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+
+/* IMG FRAMES */
+.img-f{border-radius:12px;overflow:hidden;border:1px solid var(--b);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.img-f img{width:100%;display:block;max-height:480px;object-fit:cover;object-position:top}
+.img-f img.full{max-height:none}
+.img-cap{padding:14px 18px;border-top:1px solid var(--b);background:var(--ow);font-size:12px;color:var(--ts);line-height:1.5}
+
+/* PROBLEM PILLS */
+.flip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.flip-card{perspective:1200px;cursor:pointer;height:190px}
+.flip-card:hover .flip-btn{transform:scale(1.08)}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;padding:22px 24px}
+.flip-front{background:#EEEEFF;border:none}
+.flip-num{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--in);background:rgba(99,91,255,.12);padding:4px 10px;border-radius:99px;letter-spacing:.05em;margin-bottom:auto}
+.flip-front h4{font-size:17px;font-weight:700;color:var(--tp);line-height:1.3;margin:10px 0 0}
+.flip-btn{width:38px;height:38px;border-radius:50%;background:var(--in);color:#fff;display:flex;align-items:center;justify-content:center;margin-left:auto;margin-top:auto;flex-shrink:0;font-size:16px;transition:transform .2s ease;box-shadow:0 4px 12px rgba(99,91,255,.3)}
+.flip-back{background:var(--in);transform:rotateY(180deg);justify-content:center}
+.flip-back p{font-size:13.5px;color:rgba(255,255,255,.92);line-height:1.7;margin:0}
+
+/* DECISION ROWS */
+.dec{padding:48px 0;border-top:1px solid var(--b)}
+.dec:first-child{border-top:none;padding-top:0}
+.dec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--in);margin-bottom:6px;display:block}
+.dec h3{font-family:var(--fd);font-size:26px;color:var(--tp);margin-bottom:8px;letter-spacing:-.01em}
+.dec p{font-size:14px;color:var(--ts);line-height:1.65;max-width:600px;margin-bottom:20px}
+
+/* OUTCOMES */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.stat{border:1px solid var(--inB);border-radius:10px;padding:24px;background:rgba(79,70,229,.06)}
+.stat-n{font-family:var(--fd);font-size:40px;color:#fff;line-height:1;margin-bottom:6px}
+.stat-l{font-size:12px;color:rgba(255,255,255,.55);line-height:1.5}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.quote-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:18px 20px}
+.quote-card q{font-family:var(--fd);font-style:normal;font-weight:700;font-size:14px;color:rgba(255,255,255,.75);quotes:none;line-height:1.6}
+.quote-card cite{display:block;font-size:11px;color:rgba(255,255,255,.35);margin-top:8px;font-style:normal}
+
+/* REFLECTION */
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ref{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 22px}
+.ref h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:8px}
+.ref p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6}
+.ref-hero{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:28px 32px;margin-top:28px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px}
+.ref-hero-text h4{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px;font-family:var(--fd)}
+.ref-hero-text p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;max-width:560px;margin:0}
+.ref-hero-num{font-size:64px;font-weight:800;color:rgba(255,255,255,.06);font-family:var(--fd);line-height:1;flex-shrink:0}
+
+/* ITER COLS */
+.iter-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.iter-col{}
+.iter-badge{display:inline-flex;font-size:11px;font-weight:600;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.iter-badge.group{background:#F3F4F6;color:#6B7280}
+.iter-badge.mine{background:var(--inL);color:var(--in)}
+.iter-col h4{font-family:var(--fd);font-size:17px;color:var(--tp);margin-bottom:6px;letter-spacing:-.01em}
+.iter-col p{font-size:12px;color:var(--ts);line-height:1.6;margin-bottom:12px}
+
+/* CTA + FOOTER */
+.ctas{background:var(--inL);border-top:1px solid var(--inB);padding:48px 0;text-align:center}
+.ctas h2{font-family:var(--fd);font-size:26px;color:var(--inD);margin-bottom:8px}
+.ctas p{font-size:14px;color:var(--ts);margin-bottom:20px}
+.ctab{display:flex;gap:12px;justify-content:center}
+.btn-in{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--in);color:#fff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:500}
+.btn-d{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:transparent;color:var(--tp);text-decoration:none;border-radius:6px;font-size:13px;font-weight:500;border:1px solid var(--b)}
+footer{background:#fff;padding:28px 0;border-top:1px solid var(--b)}
+.fi{max-width:var(--cw);margin:0 auto;padding:0 48px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--tm)}
+.fls{display:flex;gap:16px}
+.fls a,.fn{color:var(--tm);text-decoration:none}
+.fls a:hover,.fn:hover{color:var(--in)}
+/* research grid */
+.rsch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.rsch-card{display:flex;flex-direction:column}
+.rsch-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rsch-num{font-size:10px;font-weight:700;color:var(--inM);letter-spacing:.08em;background:var(--inL);padding:2px 7px;border-radius:4px}
+.rsch-tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--in)}
+.rsch-desc{font-size:12px;color:var(--ts);line-height:1.6;margin:0}
+/* removal strip */
+.removal-strip{margin-top:28px;border:1px solid var(--b);border-radius:14px;overflow:hidden}
+.removal-row{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--b)}
+.removal-row:last-child{border-bottom:none}
+.removal-row:hover{background:var(--inL)}
+.removal-num{font-size:11px;font-weight:700;color:var(--inM);letter-spacing:.06em}
+.removal-old{font-size:13px;color:var(--ts);text-decoration:line-through;text-decoration-color:var(--inM)}
+.removal-arr{font-size:16px;color:var(--inM);text-align:center}
+.removal-new{font-size:13px;font-weight:600;color:var(--tp)}
+/* annotated detail crops */
+.annot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.annot-wrap{position:relative;overflow:hidden}
+.annot-chip{position:absolute;background:var(--inD);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;line-height:1.3;max-width:160px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+.annot-chip::after{content:'';position:absolute;width:6px;height:6px;background:var(--in);border-radius:50%;bottom:-10px;left:12px}
+.annot-label{font-size:12px;color:var(--ts);margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="ni">
+    <a href="index.html" class="nb"><svg viewBox="0 0 13 13"><path d="M8 2L3 6.5 8 11"/></svg>Back</a>
+    <div class="nd"></div>
+    <a href="index.html" class="nl"><img src="assets/jinying-avatar.png" style="width:28px;height:28px;border-radius:50%;object-fit:contain;background:rgba(255,255,255,.18);flex-shrink:0">Jinying · PX</a>
+    <div class="nd"></div>
+    <span class="nc">Accessible Learning Platform</span>
+    <div class="nr"><span class="np">Case Study 04</span></div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="ci">
+    <div class="ci-text">
+      <span class="ce">Case Study 04 · HCI Research · Accessibility</span>
+      <h1 class="ct">Removing <em>friction</em><br>from an inclusive<br>learning platform.</h1>
+      <p class="cs">A UX case on reducing cognitive load for adult postgraduate learners — when the interface looks clean but using it feels heavy.</p>
+      <div class="cmeta">
+        <div><div class="cml">Client</div><div class="cmv">Academic partnership · UCD</div></div>
+        <div><div class="cml">Team</div><div class="cmv">4 designers · 12 weeks</div></div>
+        <div><div class="cml">My role</div><div class="cmv">UX Research · IA · HI-FI 3.0</div></div>
+        <div><div class="cml">Programme</div><div class="cmv">UCD MSc HCI · 2025</div></div>
+      </div>
+    </div>
+    <div class="ci-img">
+      <img src="assets/icep/icep-homepage.png" alt="HI-FI 3.0 — returning user homepage showing Continue Learning, Recently Viewed, and Upcoming Tasks">
+    </div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<section class="s">
+  <div class="c">
+    <span class="sl">Context</span>
+    <h2 class="h2">A postgraduate platform<br>working against its own users.</h2>
+    <p class="lead">The client runs a postgraduate programme for working educators in special and additional learning needs. Strong academic content, professional credibility — but a Moodle-based platform that had never been designed with its users in mind.</p>
+    <p class="lead" style="margin-top:12px">For a programme centred on inclusive education, the gap between mission and experience mattered.</p>
+    <div class="tagrow">
+      <span class="tag">Adult learners</span>
+      <span class="tag">Postgraduate programme</span>
+      <span class="tag">Moodle-based</span>
+      <span class="tag">Cognitive load</span>
+      <span class="tag">Accessibility</span>
+    </div>
+    <div class="img-f" style="margin-top:32px">
+      <img src="assets/icep/icep-before.png" alt="Original platform — cluttered navigation, buried support, no clear next action">
+      <div class="img-cap">Original platform — Moodle-based, left sidebar navigation, help buried at page bottom. The layout looked clean but key actions required too many clicks to find.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="s sa">
+  <div class="c">
+    <span class="sl">Research</span>
+    <h2 class="h2">Three methods.<br>One redirecting discovery.</h2>
+    <p class="lead">We expected visual problems. The research revealed navigation and architecture failures — and every design decision followed from there.</p>
+    <div class="rsch-grid">
+
+      <div class="rsch-card">
+        <div class="img-f" style="margin-bottom:14px">
+          <img src="assets/icep/swot.png" alt="SWOT Analysis of ICEP Website" style="width:100%;display:block;max-height:190px;object-fit:cover;object-position:top">
+        </div>
+        <div class="rsch-meta"><span class="rsch-num">01</span><span class="rsch-tag">Competitor Audit · SWOT</span></div>
+        <p class="rsch-desc">8 platforms benchmarked. ICEP rated "Needs Work" against all peers. SWOT surfaced weaknesses that directly shaped design priorities.</p>
+      </div>
+
+      <div class="rsch-card">
+        <div class="img-f" style="margin-bottom:14px">
+          <img src="assets/icep/Exploratory%20Survey%20Insights%20_.png" alt="Exploratory Survey Insights" style="width:100%;display:block;max-height:190px;object-fit:cover;object-position:top">
+        </div>
+        <div class="rsch-meta"><span class="rsch-num">02</span><span class="rsch-tag">Exploratory Survey</span></div>
+        <p class="rsch-desc">18 UCD students surveyed — confirmed multimedia preferences, accessibility needs, and key friction points before any design work began.</p>
+      </div>
+
+      <div class="rsch-card">
+        <div class="img-f" style="margin-bottom:14px">
+          <img src="assets/icep/affinity%20mapping.png" alt="Affinity Mapping — 4 clusters from usability transcripts" style="width:100%;display:block;max-height:190px;object-fit:cover;object-position:center">
+        </div>
+        <div class="rsch-meta"><span class="rsch-num">03</span><span class="rsch-tag">Affinity Mapping</span></div>
+        <p class="rsch-desc">Transcripts and survey responses clustered into 4 themes: wayfinding confusion, excess information, design issues, and accessibility problems.</p>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="s sa">
+  <div class="c">
+    <span class="sl">Problem</span>
+    <h2 class="h2">Too much cognitive effort<br>for limited time and attention.</h2>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="flip-num">01 · Navigation</span>
+            <h4>Navigation felt cluttered and unpredictable</h4>
+            <div class="flip-btn">&#8594;</div>
+          </div>
+          <div class="flip-back">
+            <p>Multiple menu levels, sidebar items, and tabs competed for attention. Users couldn't predict where an action would be.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="flip-num">02 · Effort</span>
+            <h4>Key actions required too many clicks</h4>
+            <div class="flip-btn">&#8594;</div>
+          </div>
+          <div class="flip-back">
+            <p>Finding a course from the homepage, opening a unit, resuming where you left off — all demanded more effort than they should.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="flip-num">03 · Support</span>
+            <h4>Support existed but couldn't be found</h4>
+            <div class="flip-btn">&#8594;</div>
+          </div>
+          <div class="flip-back">
+            <p>Help was buried at the page bottom as an accordion list. Under pressure, learners missed it entirely.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="flip-num">04 · Orientation</span>
+            <h4>No clear "what to do next"</h4>
+            <div class="flip-btn">&#8594;</div>
+          </div>
+          <div class="flip-back">
+            <p>There was no returning-user homepage state. Every visit started from scratch — no progress surfaced, no continuation prompt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:24px;padding-top:24px;border-top:1px solid var(--b)">Reframed question: <em>How might we help learners quickly orient, access what matters, and study without disruption?</em></p>
+  </div>
+</section>
+
+<!-- IDEATION & VALIDATION -->
+<section class="s">
+  <div class="c">
+    <span class="sl">Ideation &amp; Validation</span>
+    <h2 class="h2">Low-fi first.<br>Then tested with real users.</h2>
+    <p class="lead">Before any HI-FI work began, the team brainstormed and sketched solutions to the problems research revealed. A workshop with 9 Masters-level participants used dot voting on FigJam to validate which low-fi concepts to pursue.</p>
+    <div style="display:grid;grid-template-columns:3fr 1fr;gap:20px;margin-top:28px;align-items:start">
+      <div class="img-f">
+        <img src="assets/icep/workshop.png" alt="Workshop — FigJam dot voting on low-fi concepts with 9 participants" style="width:100%;display:block">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:var(--inL);border:1px solid var(--inB);border-radius:12px;padding:14px 16px">
+          <div style="font-family:var(--fd);font-size:36px;font-weight:800;color:var(--in);line-height:1">8<span style="font-size:15px;font-weight:600;color:var(--inM)">/9</span></div>
+          <div style="font-size:12px;color:var(--tp);font-weight:600;margin-top:5px">Preferred personalised homepage</div>
+          <div style="font-size:11px;color:var(--ts);margin-top:2px">over a generic design</div>
+        </div>
+        <div style="background:var(--inL);border:1px solid var(--inB);border-radius:12px;padding:14px 16px">
+          <div style="font-family:var(--fd);font-size:36px;font-weight:800;color:var(--in);line-height:1">7<span style="font-size:15px;font-weight:600;color:var(--inM)">/9</span></div>
+          <div style="font-size:12px;color:var(--tp);font-weight:600;margin-top:5px">Chose categorised Help Centre</div>
+          <div style="font-size:11px;color:var(--ts);margin-top:2px">over buried accordion</div>
+        </div>
+        <div style="background:var(--inL);border:1px solid var(--inB);border-radius:12px;padding:14px 16px">
+          <div style="font-family:var(--fd);font-size:36px;font-weight:800;color:var(--in);line-height:1">5<span style="font-size:15px;font-weight:600;color:var(--inM)">/9</span></div>
+          <div style="font-size:12px;color:var(--tp);font-weight:600;margin-top:5px">Chose card layout for units</div>
+          <div style="font-size:11px;color:var(--ts);margin-top:2px">over vertical scroll</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="s">
+  <div class="c">
+    <span class="sl">Approach</span>
+    <h2 class="h2">Three iterations.<br>Each one removes something.</h2>
+    <p class="lead">Three iterations, each removing a specific source of friction — in the imagery, the navigation, and the information hierarchy.</p>
+    <div style="margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="img-f">
+        <img src="assets/icep/icep-hifi-v1.png" alt="HI-FI 1.0 — The Energetic Foundation" style="max-height:380px;object-fit:cover;object-position:top">
+        <div class="img-cap" style="display:flex;flex-direction:column;gap:4px">
+          <span class="iter-badge group" style="align-self:flex-start">Group · 1.0</span>
+          <strong style="font-size:12px;color:var(--tp)">The Energetic Foundation</strong>
+          <span>Imagery skewed too young for a graduate educator programme</span>
+        </div>
+      </div>
+      <div class="img-f">
+        <img src="assets/icep/icep-hifi-v2.png" alt="HI-FI 2.0 — The Professional Realignment" style="max-height:380px;object-fit:cover;object-position:top">
+        <div class="img-cap" style="display:flex;flex-direction:column;gap:4px">
+          <span class="iter-badge group" style="align-self:flex-start">Group · 2.0</span>
+          <strong style="font-size:12px;color:var(--tp)">The Professional Realignment</strong>
+          <span>Calmer palette — but left nav and visual noise remained</span>
+        </div>
+      </div>
+      <div class="img-f">
+        <img src="assets/icep/icep-h3.png" alt="HI-FI 3.0 — The User-Centric Refinement" style="max-height:380px;object-fit:cover;object-position:top">
+        <div class="img-cap" style="display:flex;flex-direction:column;gap:4px">
+          <span class="iter-badge mine" style="align-self:flex-start">My redesign · 3.0</span>
+          <strong style="font-size:12px;color:var(--tp)">The User-Centric Refinement</strong>
+          <span>Left nav removed · dashboard merged · support surfaced</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY REDESIGN -->
+<section class="s sa">
+  <div class="c">
+    <span class="sl">HI-FI 3.0 — My Redesign</span>
+    <h2 class="h2">Minimalism as a deliberate stance.</h2>
+    <!-- Decision 01 + 02: Homepage states -->
+    <div class="dec" style="padding-top:28px;border-top:none">
+      <span class="dec-label">01 · Homepage</span>
+      <h3>A homepage that knows if you've been here before.</h3>
+      <div class="annot-grid" style="margin-top:16px">
+        <div>
+          <div class="annot-wrap img-f">
+            <img src="assets/icep/First%20Time%20Landing%20Page.png" alt="State 1 — first-time homepage" style="width:100%;display:block">
+            <div class="annot-chip" style="top:2%;left:3%">State 1 · Top nav only</div>
+            <div class="annot-chip" style="top:52%;left:3%">3-card orientation</div>
+          </div>
+          <p class="annot-label">First-time user — minimal nav, 3-card orientation</p>
+        </div>
+        <div>
+          <div class="annot-wrap img-f">
+            <img src="assets/icep/Returning%20Landing%20Page.png" alt="State 2 — returning user homepage" style="width:100%;display:block">
+            <div class="annot-chip" style="top:2%;right:3%">State 2 · Welcome back, [name]</div>
+            <div class="annot-chip" style="top:18%;left:3%">Continue Learning first</div>
+            <div class="annot-chip" style="top:48%;left:3%">Progress, tasks &amp; quick access</div>
+          </div>
+          <p class="annot-label">Returning user — personalised welcome, most frequent action first</p>
+        </div>
+        <div>
+          <div class="annot-wrap img-f">
+            <img src="assets/icep/icep-course.png" alt="Course page — top nav + left nav + breadcrumb" style="width:100%;display:block">
+            <div class="annot-chip" style="top:8%;left:4%">Breadcrumb — real-time location</div>
+            <div class="annot-chip" style="top:32%;left:4%">Left nav kept — content hierarchy needs it</div>
+            <div class="annot-chip" style="top:60%;right:4%">Unit progress visible inline</div>
+          </div>
+          <p class="annot-label">Course page — nav complexity kept where hierarchy demands it</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decision 02: Help & Support -->
+    <div class="dec">
+      <span class="dec-label">02 · Help &amp; Support</span>
+      <h3>Support as a destination, not a footnote.</h3>
+      <div class="img-f">
+        <img src="assets/icep/icep-help-ba.png" alt="Before and after — help buried in accordion vs dedicated Help Centre">
+        <div class="img-cap">Before: accordion buried at page bottom. After: dedicated Help Centre — searchable, categorised, scannable in seconds.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OUTCOMES (dark) -->
+<section class="s sd">
+  <div class="c">
+    <span class="sl-w">Outcomes</span>
+    <h2 class="h2-w">Measurable, implementable, adopted.</h2>
+    <p class="lead-w">Key recommendations were implemented using low-code, Moodle-compatible solutions — real constraints, real results.</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-n">~40%</div>
+        <div class="stat-l">Reduction in navigation steps to reach key actions</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">27</div>
+        <div class="stat-l">Participants across survey and workshop research phases</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">Live</div>
+        <div class="stat-l">Key changes shipped using Moodle-compatible, low-code solutions</div>
+      </div>
+    </div>
+    <div class="quotes">
+      <div class="quote-card">
+        <q>Simpler. I know what to do when I land on it now.</q>
+        <cite>— Usability session participant, after redesign</cite>
+      </div>
+      <div class="quote-card">
+        <q>More predictable. I don't have to think about where things are.</q>
+        <cite>— Usability session participant, after redesign</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION (dark continued) -->
+<section class="s sd" style="padding-top:0">
+  <div class="c" style="border-top:1px solid rgba(255,255,255,.08);padding-top:64px">
+    <span class="sl-w">Reflection</span>
+    <h2 class="h2-w">Good product decisions come from<br>removing friction, not adding features.</h2>
+    <div class="ref-hero">
+      <div class="ref-hero-text">
+        <h4>Research redirects everything.</h4>
+        <p>I expected visual problems. Usability sessions revealed navigation and architecture problems — every decision shifted from there. The research didn't inform the design. It became the design.</p>
+      </div>
+      <div class="ref-hero-num">01</div>
+    </div>
+    <div class="ref-grid">
+      <div class="ref"><h4>Accessibility is discoverability.</h4><p>The tools existed. Persistent placement, not new features, made them usable under pressure.</p></div>
+      <div class="ref"><h4>Mid-fidelity beat polished.</h4><p>Participants preferred the clearer structure of mid-fi over visual polish — so 3.0 took the structure and stopped before adding complexity back.</p></div>
+    </div>
+  </div>
+</section>
+<!-- CTA -->
+<section class="ctas">
+  <div class="c">
+    <h2>That's all four.</h2>
+    <p>Head back to see all case studies together.</p>
+    <div class="ctab">
+      <a href="xiaomai-case-study.html" class="btn-d">← Xiaomai</a>
+      <a href="index.html" class="btn-in">Back to portfolio →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <span>© 2026 Jinying · Case Study 04 / 4</span>
+    <div class="fls"><a href="index.html">All work</a><a href="index.html#about">About</a><a href="mailto:katyawu2015@gmail.com">Contact</a></div>
+    <a href="xiaomai-case-study.html" class="fn">← Xiaomai</a>
+  </div>
+</footer>
+
+</body>
+</html>
