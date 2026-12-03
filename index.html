@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300&text=%E5%B0%8F%E9%BA%A6%E5%8A%A9%E6%95%99&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#fbfaf7; --ink:#18181b; --muted:#63636b; --line:#e7e5df; --soft:#f2f1ec;
@@ -66,11 +67,11 @@
   .slide img{border-radius:16px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 24px 60px rgba(0,0,0,.22);max-height:100%}
   .slide .p{height:100%;width:auto}
   .slide .l{width:60%;height:auto}
-  .slide.rise{align-items:flex-end;padding:6% 8% 0}
-  .slide.rise img{width:82%;height:84%;object-fit:cover;object-position:top;border-radius:14px 14px 0 0}
-  .slide.rise .m{width:auto;height:84%;object-fit:contain;border-radius:22px;align-self:center;margin-bottom:6%}
-  .slide.board{padding:4% 6% 12%}
-  .slide.board img{width:86%;height:auto;border-radius:12px}
+  .slide.rise img{height:100%;width:auto;max-width:74%;object-fit:cover;object-position:top;border-radius:14px}
+  .slide.rise .m{max-width:none;border-radius:22px}
+  .slide.rise img.crop{width:74%}
+  .slide.duo img{width:43%;height:auto;border-radius:12px}
+  .slide.duo img:first-child{filter:grayscale(.5);opacity:.85}
 
   .dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;gap:8px;padding:8px;border-radius:16px;
         background:rgba(20,22,26,.55);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12)}
@@ -97,7 +98,8 @@
   .cap h3{font:400 clamp(44px,6.4vw,84px)/1 var(--serif);letter-spacing:-.015em}
   .cap h3 a{text-decoration:none}
   .cap h3 a:hover{font-style:italic}
-  .cap span{font-size:13px;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+  .cap span{font-size:14px;color:#55555c;letter-spacing:.02em;white-space:nowrap}
+  .zh{font-family:"Noto Serif SC",var(--serif);font-weight:300}
 
   /* other projects: a closed drawer of playful tiles */
   .drawer-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;cursor:pointer;font:inherit;color:inherit;text-align:left}
@@ -147,10 +149,11 @@
     .slide{padding:8% 6% 26%;flex-wrap:nowrap}
     .slide .l{width:92%}
     .slide .p{height:92%}
-    .slide.rise{padding:12% 6% 0}
-    .slide.rise img{width:94%;height:86%}
+    .slide.rise img{max-width:none;width:92%}
     .slide.rise .m{display:none}
-    .slide.board img{width:96%}
+    .slide.duo{flex-direction:column;gap:3%;padding-bottom:34%}
+    .slide.duo img{width:66%}
+    .slide.rise img.crop{width:92%}
     .dock{bottom:14px;gap:6px;padding:6px}
     .dock button{width:34px;height:34px;border-radius:8px}
     .dock button.on{width:58px}
@@ -232,18 +235,12 @@
             <img class="w" src="assets/goworld/goworld-stu-web.png" alt="Student web homepage" loading="lazy">
             <img class="m" src="assets/goworld/mobile-home.png" alt="Mobile home" loading="lazy">
           </div>
-          <div class="slide rise" data-label="AI practice">
-            <img class="w" src="assets/goworld/student-ai-practice.png" alt="AI practice page" loading="lazy">
-          </div>
           <div class="slide rise" data-label="AI Speaking Buddy">
             <img class="w" src="assets/goworld/speaking-buddy.png" alt="AI Speaking Buddy" loading="lazy">
             <img class="m" src="assets/goworld/mobile-speaking.png" alt="Speaking practice on mobile" loading="lazy">
           </div>
-          <div class="slide rise" data-label="Writing feedback">
-            <img class="w" src="assets/goworld/writing-feedback.png" alt="AI writing feedback" loading="lazy">
-          </div>
-          <div class="slide rise" data-label="Teacher AI report">
-            <img class="w" src="assets/goworld/teacher-ai-report.png" alt="Teacher AI report" loading="lazy">
+          <div class="slide rise" data-label="Teacher view">
+            <img class="w crop" src="assets/goworld/teacher-ai-report.png" alt="Teacher AI report" loading="lazy">
           </div>
         </div>
         <div class="cap"><h3><a href="goworld-case-study.html">GoWorld</a></h3><span>AI learning platform · Web + mobile · Live</span></div>
@@ -255,8 +252,9 @@
           <div class="slide rise" data-label="Study Plan overview">
             <img class="w" src="assets/xiaomai/sp-overview-after.png" alt="Redesigned Study Plan overview" loading="lazy">
           </div>
-          <div class="slide board" data-label="Before → after">
-            <img class="w" src="assets/xiaomai/02-overview-beforeafter.png" alt="Overview before and after" loading="lazy">
+          <div class="slide duo" data-label="Before → after">
+            <img src="assets/xiaomai/sp-overview-before.png" alt="Study Plan overview before the redesign" loading="lazy">
+            <img src="assets/xiaomai/sp-overview-after.png" alt="Study Plan overview after the redesign" loading="lazy">
           </div>
           <div class="slide rise" data-label="Plan detail">
             <img class="w" src="assets/xiaomai/sp-detail-after.png" alt="Redesigned plan detail" loading="lazy">
@@ -265,7 +263,7 @@
             <img class="w" src="assets/xiaomai/table-AFTER.png" alt="Redesigned table" loading="lazy">
           </div>
         </div>
-        <div class="cap"><h3><a href="xiaomai-case-study.html">Xiaomai 小麦助教</a></h3><span>B2B SaaS dashboard · 2025</span></div>
+        <div class="cap"><h3><a href="xiaomai-case-study.html">Xiaomai <span class="zh" lang="zh">小麦助教</span></a></h3><span>B2B SaaS dashboard · 2025</span></div>
       </article>
     </div>
   </section>
