@@ -17,7 +17,15 @@
     var pause=document.createElement('button'); pause.type='button'; pause.className='pause'; pause.setAttribute('aria-label','Pause slideshow');
     pause.innerHTML='<svg class="bars" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>';
     pause.addEventListener('click',function(e){e.preventDefault();userPaused=!userPaused;sync();});
+    function arrow(dir){
+      var b=document.createElement('button'); b.type='button'; b.className='arrow-btn ar-'+dir;
+      b.setAttribute('aria-label',dir==='prev'?'Previous screen':'Next screen');
+      b.innerHTML=dir==='prev'?'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>':'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>';
+      b.addEventListener('click',function(e){e.preventDefault();go(i+(dir==='prev'?-1:1),true)});
+      return b;
+    }
     stage.appendChild(label); stage.appendChild(dock); stage.appendChild(pause);
+    stage.appendChild(arrow('prev')); stage.appendChild(arrow('next'));
     dock.addEventListener('mouseenter',function(){hover=true;sync()});
     dock.addEventListener('mouseleave',function(){hover=false;sync()});
 

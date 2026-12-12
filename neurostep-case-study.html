@@ -73,10 +73,8 @@
   .s-dec{background:#e4ece4}
   .s-life{background:#f3e6cf}
   .static{background:#ece3d3}
-  .edges{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;background:var(--green);border-radius:28px;padding:32px}
-  .edges figure img{width:100%;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-  .edges figcaption{color:#fff;opacity:.75;font-size:13px;margin-top:10px}
-  .edges-k{grid-column:1/-1;color:#fff;font:400 clamp(22px,2.6vw,30px)/1.25 var(--serif);margin-top:4px}
+  .s-edge{background:#f1dfd4}
+  .sub{font:400 clamp(22px,2.6vw,30px)/1.25 var(--serif);margin:44px 0 18px;max-width:640px;text-wrap:balance}
   .s-core{background:var(--green)}
 
   .test{display:grid;grid-template-columns:5fr 6fr;gap:20px}
@@ -119,7 +117,6 @@
     .needs,.trade{grid-template-columns:1fr 1fr}
     .need{min-height:140px}
     .test{grid-template-columns:1fr}
-    .edges{grid-template-columns:1fr;padding:18px;border-radius:18px;gap:14px}
   }
 </style>
 </head>
@@ -256,12 +253,20 @@
         <img class="p" src="assets/neurostep/ps1-how-it-felt.png" alt="How it felt to you" loading="lazy">
       </div>
     </div>
-    <div class="edges">
-      <figure><img src="assets/neurostep/cs8l-angle.png" alt="Turn the phone to face you" loading="lazy"><figcaption>Tilted</figcaption></figure>
-      <figure><img src="assets/neurostep/cs9l-too-close.png" alt="Move the phone back a little" loading="lazy"><figcaption>Too close</figcaption></figure>
-      <figure><img src="assets/neurostep/cs10l-too-far.png" alt="Move the phone a little closer" loading="lazy"><figcaption>Too far</figcaption></figure>
-      <figure><img src="assets/neurostep/cs14l-lost-tracking.png" alt="I have lost you for a moment" loading="lazy"><figcaption>Lost her mid-move</figcaption></figure>
-      <p class="edges-k">When it can&rsquo;t see her, it says so in plain words, and offers a way forward.</p>
+    <p class="sub">When it can&rsquo;t see her, it says so in plain words, and offers a way forward.</p>
+    <div class="stagep s-edge">
+      <div class="slide" data-label="Tilted">
+        <img class="l" src="assets/neurostep/cs8l-angle.png" alt="Turn the phone to face you">
+      </div>
+      <div class="slide" data-label="Too close">
+        <img class="l" src="assets/neurostep/cs9l-too-close.png" alt="Move the phone back a little" loading="lazy">
+      </div>
+      <div class="slide" data-label="Too far">
+        <img class="l" src="assets/neurostep/cs10l-too-far.png" alt="Move the phone a little closer" loading="lazy">
+      </div>
+      <div class="slide" data-label="Lost her mid-move">
+        <img class="l" src="assets/neurostep/cs14l-lost-tracking.png" alt="I have lost you for a moment, we have paused" loading="lazy">
+      </div>
     </div>
   </section>
 
