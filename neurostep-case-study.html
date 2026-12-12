@@ -71,6 +71,12 @@
   .trade b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
 
   .s-dec{background:#e4ece4}
+  .s-life{background:#f3e6cf}
+  .static{background:#ece3d3}
+  .edges{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;background:var(--green);border-radius:28px;padding:32px}
+  .edges figure img{width:100%;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .edges figcaption{color:#fff;opacity:.75;font-size:13px;margin-top:10px}
+  .edges-k{grid-column:1/-1;color:#fff;font:400 clamp(22px,2.6vw,30px)/1.25 var(--serif);margin-top:4px}
   .s-core{background:var(--green)}
 
   .test{display:grid;grid-template-columns:5fr 6fr;gap:20px}
@@ -113,6 +119,7 @@
     .needs,.trade{grid-template-columns:1fr 1fr}
     .need{min-height:140px}
     .test{grid-template-columns:1fr}
+    .edges{grid-template-columns:1fr;padding:18px;border-radius:18px;gap:14px}
   }
 </style>
 </head>
@@ -143,9 +150,9 @@
   </header>
 
   <div class="static">
-    <img class="p" src="assets/neurostep/on1-welcome.png" alt="Welcome screen: a smart AI coach that follows only your therapist's plan">
-    <img class="l" src="assets/neurostep/rf1l-coaching.png" alt="Real-time coaching: the AI coach says 'Keep your hip down' during a move">
-    <img class="p" src="assets/neurostep/st1a-week-summary.png" alt="Your week, in short: the coach's weekly summary">
+    <img class="p" src="assets/neurostep/h1-hello.png" alt="Good morning, Aisling: greeted by name with her own reason for recovering">
+    <img class="l" src="assets/neurostep/rf1l-coaching.png" alt="Real-time coaching: the AI coach says Keep your hip down during a move">
+    <img class="p" src="assets/neurostep/gd1-goal-reached.png" alt="Goal reached: You did it, Aisling, with her own words quoted back">
   </div>
 
   <div class="numbers">
@@ -171,42 +178,70 @@
   <!-- 02 -->
   <section class="ch">
     <div class="ch-head">
-      <div><p class="k">02 · Key decisions</p><h2>Four calls that shaped it.</h2></div>
-      <p>Each one traded something away.</p>
+      <div><p class="k">02 · Designed around her life</p><h2>Built around her life, not the app.</h2></div>
+      <p>Recovery is lost in small moments: a busy morning, a sore day, feeling better. The app meets her there.</p>
     </div>
-    <div class="stagep s-dec">
-      <div class="slide" data-label="Video never leaves the phone">
-        <img class="p" src="assets/neurostep/on4-data-choice.png" alt="Your data, your choice: sharing toggles">
-        <img class="p" src="assets/neurostep/ps3-therapist-sees.png" alt="What your therapist can see" loading="lazy">
+    <div class="stagep s-life">
+      <div class="slide" data-label="Greeted by name, reminded of her why">
+        <img class="p" src="assets/neurostep/h1-hello.png" alt="Good morning, Aisling, with her own reason for recovering">
       </div>
-      <div class="slide" data-label="A coach bound to the therapist's plan">
-        <img class="p" src="assets/neurostep/st1a-week-summary.png" alt="Weekly AI coach summary" loading="lazy">
+      <div class="slide" data-label="Reminders tied to her routine">
+        <img class="p" src="assets/neurostep/t7-reminders.png" alt="Exercise reminders on her plan days" loading="lazy">
+        <img class="p" src="assets/neurostep/t7a-routine.png" alt="Link reminders to a routine like after breakfast" loading="lazy">
       </div>
-      <div class="slide" data-label="Ask her goal, design the ending">
+      <div class="slide" data-label="Rest days are part of the plan">
+        <img class="p" src="assets/neurostep/t4-rest-day.png" alt="A rest day: enjoy the break" loading="lazy">
+      </div>
+      <div class="slide" data-label="Her reason, back at the finish">
         <img class="p" src="assets/neurostep/on3-goal.png" alt="Set your goal" loading="lazy">
-        <img class="p" src="assets/neurostep/gd1-goal-reached.png" alt="Goal reached: You did it, Aisling" loading="lazy">
+        <img class="p" src="assets/neurostep/gd1-goal-reached.png" alt="Goal reached, with her own words quoted back" loading="lazy">
       </div>
-      <div class="slide" data-label="Three ways to move">
-        <img class="p" src="assets/neurostep/sm1-session-mode.png" alt="Camera coaching, follow along, or record a clip" loading="lazy">
-      </div>
-    </div>
-    <div class="trade">
-      <div><b>Privacy by default</b>Therapist sees measures, not footage</div>
-      <div><b>Accept or ask my therapist</b>Faster than therapist sign-off on everything</div>
-      <div><b>A real finish line</b>Letting users leave, on purpose</div>
-      <div><b>Camera is optional</b>One more choice, no one forced</div>
     </div>
   </section>
 
   <!-- 03 -->
   <section class="ch">
     <div class="ch-head">
-      <div><p class="k">03 · The core experience</p><h2>Set up, move, see progress.</h2></div>
-      <p>Landscape and voice-first, because the phone is 2 m away and she's lying on a mat.</p>
+      <div><p class="k">03 · Trust</p><h2>Trust, built in small moments.</h2></div>
+      <p>No single consent screen earns trust. She stays in control at every step.</p>
+    </div>
+    <div class="stagep s-dec">
+      <div class="slide" data-label="Her data, her choice">
+        <img class="p" src="assets/neurostep/on4-data-choice.png" alt="Choose what your therapist sees">
+      </div>
+      <div class="slide" data-label="Honest about what the camera can&rsquo;t see">
+        <img class="p" src="assets/neurostep/on5s-camera-sees.png" alt="What the camera can and cannot see, with setup tips" loading="lazy">
+      </div>
+      <div class="slide" data-label="Camera optional, every time">
+        <img class="p" src="assets/neurostep/sm1-session-mode.png" alt="Camera coaching, follow along or record a clip" loading="lazy">
+      </div>
+      <div class="slide" data-label="Voice on, captions too">
+        <img class="p" src="assets/neurostep/rf0-voice.png" alt="Voice guidance is on, captions stay on" loading="lazy">
+      </div>
+      <div class="slide" data-label="A coach bound to the therapist&rsquo;s plan">
+        <img class="p" src="assets/neurostep/st1a-week-summary.png" alt="The coach summarises her week" loading="lazy">
+      </div>
+    </div>
+    <div class="trade">
+      <div><b>Privacy by default</b>Therapist sees measures, not footage</div>
+      <div><b>Accept or ask my therapist</b>Faster than sign-off on everything</div>
+      <div><b>A real finish line</b>Letting users leave, on purpose</div>
+      <div><b>Camera is optional</b>One more choice, no one forced</div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="ch">
+    <div class="ch-head">
+      <div><p class="k">04 · The camera</p><h2>A camera that coaches, kindly.</h2></div>
+      <p>Landscape and voice-first, because the phone is 2 m away and she&rsquo;s lying on a mat.</p>
     </div>
     <div class="stagep s-core">
       <div class="slide" data-label="Prop the phone">
         <img class="l" src="assets/neurostep/cs3l-prop-phone.png" alt="A live angle gauge for propping the phone">
+      </div>
+      <div class="slide" data-label="Tips drawn, not written">
+        <img class="l" src="assets/neurostep/cs5l-framing-tips.png" alt="Framing tips: distance, what to wear, light" loading="lazy">
       </div>
       <div class="slide" data-label="Step into the box">
         <img class="l" src="assets/neurostep/cs4l-step-into-box.png" alt="Step into the box and say ready" loading="lazy">
@@ -214,23 +249,26 @@
       <div class="slide" data-label="One cue at a time">
         <img class="l" src="assets/neurostep/rf1l-coaching.png" alt="Keep your hip down" loading="lazy">
       </div>
-      <div class="slide" data-label="Lost tracking? It pauses">
-        <img class="l" src="assets/neurostep/cs14l-lost-tracking.png" alt="I've lost you for a moment" loading="lazy">
-      </div>
       <div class="slide" data-label="Rate each move">
         <img class="l" src="assets/neurostep/rf4bl-rest-rating.png" alt="Easy, Fine, Hard or Hurt" loading="lazy">
       </div>
       <div class="slide" data-label="Her words first, numbers second">
         <img class="p" src="assets/neurostep/ps1-how-it-felt.png" alt="How it felt to you" loading="lazy">
-        <img class="p" src="assets/neurostep/st1a-week-summary.png" alt="Your week, in short" loading="lazy">
       </div>
+    </div>
+    <div class="edges">
+      <figure><img src="assets/neurostep/cs8l-angle.png" alt="Turn the phone to face you" loading="lazy"><figcaption>Tilted</figcaption></figure>
+      <figure><img src="assets/neurostep/cs9l-too-close.png" alt="Move the phone back a little" loading="lazy"><figcaption>Too close</figcaption></figure>
+      <figure><img src="assets/neurostep/cs10l-too-far.png" alt="Move the phone a little closer" loading="lazy"><figcaption>Too far</figcaption></figure>
+      <figure><img src="assets/neurostep/cs14l-lost-tracking.png" alt="I have lost you for a moment" loading="lazy"><figcaption>Lost her mid-move</figcaption></figure>
+      <p class="edges-k">When it can&rsquo;t see her, it says so in plain words, and offers a way forward.</p>
     </div>
   </section>
 
-  <!-- 04 -->
+  <!-- 05 -->
   <section class="ch">
     <div class="ch-head">
-      <div><p class="k">04 · Testing</p><h2>Small test, real changes.</h2></div>
+      <div><p class="k">05 · Testing</p><h2>Small test, real changes.</h2></div>
       <p>3 participants and 1 expert review. I fixed issues between sessions.</p>
     </div>
     <div class="test">
@@ -247,10 +285,10 @@
     </div>
   </section>
 
-  <!-- 05 -->
+  <!-- 06 -->
   <section class="ch">
     <div class="ch-head">
-      <div><p class="k">05 · What I cut</p><h2>Saying no was half the work.</h2></div>
+      <div><p class="k">06 · What I cut</p><h2>Saying no was half the work.</h2></div>
       <p>Next: a voice-led coaching screen, clearer option names, and testing with real patients. Small sample (n = 4): signals, not proof.</p>
     </div>
     <div class="cut">
