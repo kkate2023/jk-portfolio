@@ -55,3 +55,12 @@
     go(0); sync();
   });
 })();
+
+/* Drag-to-compare sliders */
+(function(){
+  document.querySelectorAll('.compare').forEach(function(c){
+    var r=c.querySelector('input[type=range]'); if(!r) return;
+    function set(){c.style.setProperty('--pos',r.value+'%');}
+    r.addEventListener('input',set); set();
+  });
+})();
