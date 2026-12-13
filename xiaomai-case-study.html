@@ -12,8 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;600&text=%E4%B8%80%E4%B8%89%E4%B8%8D%E4%B8%AA%E4%BA%8B%E4%BB%B6%E4%BD%99%E5%85%88%E5%85%A5%E5%85%B6%E5%86%8D%E5%88%B0%E5%8A%9B%E5%8A%A8%E5%8A%A9%E5%8F%A3%E5%9B%9B%E5%9C%A8%E5%A4%84%E5%B0%8F%E5%B8%88%E5%B8%A6%E5%B8%B8%E5%BA%8F%E6%84%8F%E6%89%8B%E6%89%AB%E6%89%BE%E6%8A%A2%E6%94%B6%E6%95%99%E6%97%B6%E6%98%AF%E6%9D%A1%E6%A0%87%E6%A0%8F%E6%AF%8F%E6%B3%A8%E6%B8%85%E7%94%A8%E7%9A%84%E7%9B%88%E7%9C%8B%E7%9C%BC%E8%80%81%E8%80%8C%E8%AE%A9%E8%B5%B0%E8%B5%B7%E8%B7%AF%E9%83%BD%E9%87%91%E9%A1%B9%E9%BA%A6%EF%BC%8C&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;600&text=%E4%B8%80%E4%B8%89%E4%B8%8D%E4%B8%AA%E4%BA%8B%E4%BB%B6%E4%BD%99%E5%85%88%E5%85%A5%E5%85%B6%E5%86%8D%E5%88%B0%E5%8A%9B%E5%8A%A8%E5%8A%A9%E5%8F%A3%E5%9B%9B%E5%9C%A8%E5%A4%84%E5%B0%8F%E5%B8%88%E5%B8%A6%E5%B8%B8%E5%BA%8F%E6%84%8F%E6%89%8B%E6%89%AB%E6%89%BE%E6%8A%A2%E6%94%B6%E6%95%99%E6%97%B6%E6%98%AF%E6%9D%A1%E6%A0%87%E6%A0%8F%E6%AF%8F%E6%B3%A8%E6%B8%85%E7%94%A8%E7%9A%84%E7%9C%8B%E7%9C%BC%E8%80%81%E8%80%8C%E8%8B%B1%E8%AE%A9%E8%B5%B0%E8%B5%B7%E8%B7%AF%E9%83%BD%E9%87%91%E9%A1%B9%E9%BA%A6%EF%BC%8C&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/showreel.css">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E5%BA%8F%E6%A0%87%E6%97%B6%E5%8A%A8&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/ink.css">
 <link rel="stylesheet" href="assets/case.css">
 <style>
@@ -33,6 +34,7 @@
 </head>
 <body class="ink">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink-edge-sm" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02 .06" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="30"/></filter>
   <filter id="seal-rough"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
 </svg>
 
@@ -57,7 +59,7 @@
         <radialGradient id="ink-g" cx="40%" cy="55%" r="65%"><stop offset="0" stop-color="#1b1b1b"/><stop offset=".55" stop-color="#1b1b1b" stop-opacity=".55"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient>
       </defs>
       <ellipse cx="290" cy="140" rx="270" ry="92" fill="url(#ink-g)" filter="url(#ink-edge)"/>
-    </svg>Xiaomai <span class="zh">小麦助教</span><span class="seal" lang="zh" aria-label="Seal: 金盈"><span>金</span><span>盈</span></span></h1>
+    </svg>Xiaomai <span class="zh">小麦助教</span><span class="seal" lang="zh" aria-label="Seal: 金英"><span>金</span><span>英</span></span></h1>
     <p class="lede">Redesigning a dense B2B tool so teachers scan, not search.<span class="cn" lang="zh">让老师一眼看清，而不是到处找</span></p>
     <div class="facts">
       <span><b>Role</b> Owned the Study Plan module end to end</span>
@@ -111,11 +113,11 @@
         <img class="w" src="assets/xiaomai/table-AFTER.png" alt="New table with status, deadline and actions" loading="lazy">
       </div>
     </div>
-    <div class="needs" style="margin-top:20px">
-      <div class="need n-o"><span class="zh">序</span><div><b>Order</b><p>What matters first, first</p></div></div>
-      <div class="need n-s"><span class="zh">标</span><div><b>Status</b><p>One clear state per plan</p></div></div>
-      <div class="need n-t"><span class="zh">时</span><div><b>Time</b><p>Deadlines that stand out</p></div></div>
-      <div class="need n-a"><span class="zh">动</span><div><b>Action</b><p>Share, mark or delete in the row</p></div></div>
+    <div class="brush-tiles">
+      <div class="bt"><span class="glyph" lang="zh">序</span><b>Order</b><p>Most important first</p></div>
+      <div class="bt"><span class="glyph" lang="zh">标</span><b>Status</b><p>One clear state per plan</p></div>
+      <div class="bt"><span class="glyph" lang="zh">时</span><b>Time</b><p>Deadlines that stand out</p></div>
+      <div class="bt"><span class="glyph" lang="zh">动</span><b>Action</b><p>Act right in the row</p></div>
     </div>
   </section>
 
