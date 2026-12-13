@@ -1,0 +1,21 @@
+/* Restrained ink touches for the Chinese-market case studies (body.ink) */
+body.ink{background:#f7f3ea}
+body.ink::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.ink main,body.ink footer,body.ink nav{position:relative;z-index:1}
+body.ink nav{background:rgba(247,243,234,.9)}
+
+/* One ink wash behind the hero title */
+.ink .hero{position:relative}
+.ink .hero h1{position:relative;display:inline-block}
+.ink .wash{position:absolute;left:-6%;top:6%;width:78%;height:105%;z-index:-1;pointer-events:none;opacity:.13}
+
+/* Name seal: an artist's chop next to the title */
+.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:top;margin:.35em 0 0 .3em;
+  width:1.5em;padding:.18em 0;background:#b23a26;color:#f7f3ea;border-radius:3px;
+  font:600 clamp(14px,1.8vw,22px)/1.05 "Noto Serif SC",serif;filter:url(#seal-rough);transform:rotate(-2deg)}
+.seal span{display:block;padding:.06em 0}
+
+/* Bilingual headings */
+.cn{display:block;font:300 clamp(17px,1.7vw,21px)/1.4 "Noto Serif SC",serif;color:#6b6258;margin-top:10px;letter-spacing:.04em}
+.lede .cn{font-size:clamp(16px,1.6vw,19px);margin-top:8px}
